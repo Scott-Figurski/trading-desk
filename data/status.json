@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T02:13:47Z",
+  "generated_at": "2026-12-21T02:31:00Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -41,6 +41,14 @@
       },
       {
         "at": "2026-12-21T01:59:35Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-21T02:14:35Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-21T02:29:35Z",
         "equity": 100000.0
       }
     ]
@@ -97,7 +105,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-21T01:59:35Z",
+    "at": "2026-12-21T02:29:35Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -126,7 +134,7 @@
     "vol_target": null
   },
   "risk": {
-    "at": "2026-12-21T01:59:35Z",
+    "at": "2026-12-21T02:29:35Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -145,51 +153,18 @@
     }
   },
   "research": {
-    "at": "2026-12-21T01:39:08Z",
-    "run_id": 1,
-    "tested": 633,
-    "winners": 8,
-    "seconds": 3.35,
-    "candidates_count": 2,
+    "at": "2026-12-21T02:15:18Z",
+    "run_id": 2,
+    "tested": 0,
+    "winners": 0,
+    "seconds": 918.06,
+    "candidates_count": 0,
     "candidates_in_universe": 0,
-    "candidates": [
-      {
-        "id": "659d67f5437d",
-        "symbol": "QQQ",
-        "name": "Calm-uptrend carry (SMA100) [re-tuned parameters]",
-        "agent": "momentum_hunter",
-        "thesis": "Evolved from a leader: re-tuned parameters. Low-volatility uptrends have the best risk-adjusted drift.",
-        "sharpe_is": 1.272,
-        "sharpe_oos": 1.053,
-        "dsr": 0.948,
-        "trades": 24,
-        "score": 1.114,
-        "weight": null,
-        "signal": null,
-        "failed_checks": [],
-        "reason": null
-      },
-      {
-        "id": "469dfb213f00",
-        "symbol": "NVDA",
-        "name": "Calm-uptrend carry (SMA100) [re-tuned parameters]",
-        "agent": "evolver",
-        "thesis": "Evolved from a leader: re-tuned parameters. Low-volatility uptrends have the best risk-adjusted drift.",
-        "sharpe_is": 1.365,
-        "sharpe_oos": 1.086,
-        "dsr": 0.905,
-        "trades": 44,
-        "score": 1.114,
-        "weight": null,
-        "signal": null,
-        "failed_checks": [],
-        "reason": null
-      }
-    ]
+    "candidates": []
   },
   "validation": {
-    "at": "2026-12-21T01:38:40Z",
-    "research_run": null,
+    "at": "2026-12-21T02:15:18Z",
+    "research_run": 2,
     "approved_count": 0,
     "rejected_count": 0,
     "approved": [],
@@ -208,15 +183,15 @@
       "id": "research",
       "label": "Strategy Researcher",
       "status": "ok",
-      "at": "2026-12-21T01:39:08Z",
-      "summary": "633 strategies tested, 8 passed the gate, 2 distinct candidates",
-      "seconds": 3.38
+      "at": "2026-12-21T02:15:18Z",
+      "summary": "0 strategies tested, 0 passed the gate, 0 distinct candidates",
+      "seconds": 918.07
     },
     {
       "id": "validate",
       "label": "Validator",
       "status": "ok",
-      "at": "2026-12-21T01:38:40Z",
+      "at": "2026-12-21T02:15:18Z",
       "summary": "0 approved, 0 rejected of 0 candidates",
       "seconds": 0.0
     },
@@ -224,7 +199,7 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-21T01:59:35Z",
+      "at": "2026-12-21T02:29:35Z",
       "summary": "no approved strategies yet, all targets flat",
       "seconds": 0.0
     },
@@ -232,7 +207,7 @@
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-21T01:59:35Z",
+      "at": "2026-12-21T02:29:35Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.0
     },
@@ -240,7 +215,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-21T01:59:35Z",
+      "at": "2026-12-21T02:29:35Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.0
     },
@@ -254,7 +229,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-21T02:13:45Z",
+    "at": "2026-12-21T02:30:55Z",
     "jobs": [
       {
         "name": "scout",
@@ -264,7 +239,7 @@
       {
         "name": "night_shift",
         "last_run": "2026-12-21T02:00:00Z",
-        "running": true
+        "running": false
       },
       {
         "name": "validate",
@@ -273,7 +248,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-21T01:59:35Z",
+        "last_run": "2026-12-21T02:29:35Z",
         "running": false
       },
       {
@@ -292,8 +267,14 @@
     "recent": []
   },
   "events": {
-    "total": 2,
+    "total": 3,
     "recent": [
+      {
+        "at": "2026-12-21T02:15:18Z",
+        "agent": "research",
+        "kind": "hunt_done",
+        "message": "0 tested, 0 passed, 0 sent to Validator"
+      },
       {
         "at": "2026-12-21T01:44:34Z",
         "agent": "supervisor",
