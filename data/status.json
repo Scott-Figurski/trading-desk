@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T02:31:00Z",
+  "generated_at": "2026-12-21T02:49:23Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
     "mode": "paper",
     "broker": "paper",
-    "model": "grok-4.7",
+    "model": "grok-4.6",
     "provider": "xai",
     "universe": [
       "BTC-USD",
@@ -50,11 +50,15 @@
       {
         "at": "2026-12-21T02:29:35Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-21T02:34:49Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-21T02:11:48Z",
+    "at": "2026-12-21T02:34:49Z",
     "markets": [
       {
         "symbol": "BTC-USD",
@@ -105,7 +109,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-21T02:29:35Z",
+    "at": "2026-12-21T02:34:49Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -134,7 +138,7 @@
     "vol_target": null
   },
   "risk": {
-    "at": "2026-12-21T02:29:35Z",
+    "at": "2026-12-21T02:34:49Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -175,9 +179,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-21T02:11:48Z",
+      "at": "2026-12-21T02:34:49Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.17
+      "seconds": 0.22
     },
     {
       "id": "research",
@@ -199,7 +203,7 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-21T02:29:35Z",
+      "at": "2026-12-21T02:34:49Z",
       "summary": "no approved strategies yet, all targets flat",
       "seconds": 0.0
     },
@@ -207,7 +211,7 @@
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-21T02:29:35Z",
+      "at": "2026-12-21T02:34:49Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.0
     },
@@ -215,7 +219,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-21T02:29:35Z",
+      "at": "2026-12-21T02:34:49Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.0
     },
@@ -229,26 +233,26 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-21T02:30:55Z",
+    "at": "2026-12-21T02:49:19Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2026-12-21T01:44:34Z",
+        "last_run": "2026-12-21T02:34:49Z",
         "running": false
       },
       {
         "name": "night_shift",
-        "last_run": "2026-12-21T02:00:00Z",
-        "running": false
+        "last_run": "2026-12-21T02:34:49Z",
+        "running": true
       },
       {
         "name": "validate",
-        "last_run": "2026-12-21T01:44:34Z",
+        "last_run": "2026-12-21T02:34:49Z",
         "running": false
       },
       {
         "name": "trade",
-        "last_run": "2026-12-21T02:29:35Z",
+        "last_run": "2026-12-21T02:34:49Z",
         "running": false
       },
       {
@@ -267,8 +271,20 @@
     "recent": []
   },
   "events": {
-    "total": 3,
+    "total": 5,
     "recent": [
+      {
+        "at": "2026-12-21T02:34:49Z",
+        "agent": "supervisor",
+        "kind": "start",
+        "message": "desk started with 5 schedules"
+      },
+      {
+        "at": "2026-12-21T02:34:47Z",
+        "agent": "supervisor",
+        "kind": "stop",
+        "message": "desk stopped"
+      },
       {
         "at": "2026-12-21T02:15:18Z",
         "agent": "research",
