@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T06:21:59Z",
+  "generated_at": "2026-12-21T06:35:44Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -110,6 +110,10 @@
       {
         "at": "2026-12-21T06:20:01Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-21T06:35:43Z",
+        "equity": 100000.0
       }
     ]
   },
@@ -165,7 +169,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-21T06:20:01Z",
+    "at": "2026-12-21T06:35:42Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -194,7 +198,7 @@
     "vol_target": null
   },
   "risk": {
-    "at": "2026-12-21T06:20:01Z",
+    "at": "2026-12-21T06:35:43Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -259,23 +263,23 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-21T06:20:01Z",
+      "at": "2026-12-21T06:35:42Z",
       "summary": "no approved strategies yet, all targets flat",
-      "seconds": 0.0
+      "seconds": 0.03
     },
     {
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-21T06:20:01Z",
+      "at": "2026-12-21T06:35:43Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
-      "seconds": 0.0
+      "seconds": 0.01
     },
     {
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-21T06:20:01Z",
+      "at": "2026-12-21T06:35:43Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.0
     },
@@ -289,7 +293,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-21T06:21:56Z",
+    "at": "2026-12-21T06:35:42Z",
     "jobs": [
       {
         "name": "scout",
@@ -308,8 +312,8 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-21T06:20:01Z",
-        "running": false
+        "last_run": "2026-12-21T06:35:42Z",
+        "running": true
       },
       {
         "name": "chief",
