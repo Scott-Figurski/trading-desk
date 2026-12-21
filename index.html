@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Paper-trading monitoring dashboard for the Grok Bot Trader crypto desk.">
+  <title>Grok Bot Trader · Paper Trading Desk</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' stroke='%2338bdf8' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><path d="M5 23l7-8 5 4 10-12" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="title-row">
+            <h1 id="desk-title">Grok Bot Trader</h1>
+            <span class="badge badge-paper">Paper Trading</span>
+            <span class="badge badge-run" id="desk-running">—</span>
+          </div>
+          <div class="meta-row">
+            <span>Model <strong id="desk-model">grok-4.7</strong></span>
+            <span class="sep">·</span>
+            <span>Universe <span id="desk-universe" class="chips"></span></span>
+          </div>
+        </div>
+      </div>
+      <div class="updated">
+        <div class="updated-label">Last updated</div>
+        <div class="updated-time" id="updated-time">Loading…</div>
+        <div class="updated-age" id="updated-age"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="load-error" class="alert" hidden></div>
+
+    <!-- KPI strip -->
+    <section class="kpis" aria-label="Account summary">
+      <article class="kpi">
+        <div class="kpi-label">Equity</div>
+        <div class="kpi-value" id="kpi-equity">—</div>
+        <div class="kpi-sub" id="kpi-equity-sub">starting capital —</div>
+        <svg class="spark" id="spark" viewBox="0 0 160 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </article>
+      <article class="kpi">
+        <div class="kpi-label">Cash</div>
+        <div class="kpi-value" id="kpi-cash">—</div>
+        <div class="kpi-sub" id="kpi-cash-sub">—</div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-label">Total PnL</div>
+        <div class="kpi-value" id="kpi-pnl">—</div>
+        <div class="kpi-sub" id="kpi-pnl-sub">—</div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-label">Drawdown</div>
+        <div class="kpi-value" id="kpi-dd">—</div>
+        <div class="kpi-sub" id="kpi-dd-sub">—</div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-label">Active Positions</div>
+        <div class="kpi-value" id="kpi-pos">—</div>
+        <div class="kpi-sub" id="kpi-pos-sub">—</div>
+      </article>
+    </section>
+
+    <div class="grid">
+      <!-- Market regimes -->
+      <section class="panel span-2" aria-labelledby="h-scout">
+        <div class="panel-head">
+          <h2 id="h-scout">Market Regimes &amp; Scout</h2>
+          <span class="panel-meta" id="scout-meta"></span>
+        </div>
+        <div class="markets" id="markets"></div>
+        <div class="sub-note" id="scout-changes"></div>
+      </section>
+
+      <!-- Portfolio & risk -->
+      <section class="panel" aria-labelledby="h-port">
+        <div class="panel-head">
+          <h2 id="h-port">Portfolio Weights &amp; Risk</h2>
+          <span class="pill" id="risk-gate">—</span>
+        </div>
+        <div class="legend"><span><i class="sw sw-target"></i>Target</span><span><i class="sw sw-actual"></i>Actual</span></div>
+        <div id="weights" class="weights"></div>
+        <dl class="kv" id="risk-kv"></dl>
+      </section>
+
+      <!-- Research pipeline -->
+      <section class="panel span-2" aria-labelledby="h-research">
+        <div class="panel-head">
+          <h2 id="h-research">Research &amp; Validation Pipeline</h2>
+          <span class="panel-meta" id="research-meta"></span>
+        </div>
+        <div class="pipeline" id="pipeline"></div>
+        <div class="sub-note" id="research-note"></div>
+        <div class="table-wrap">
+          <table class="tbl" id="candidates">
+            <thead><tr><th>Symbol</th><th>Strategy</th><th>Agent</th><th class="num">Sharpe IS</th><th class="num">Sharpe OOS</th><th class="num">DSR</th><th class="num">Trades</th><th>Stage</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Agent health -->
+      <section class="panel" aria-labelledby="h-agents">
+        <div class="panel-head">
+          <h2 id="h-agents">Agent Health</h2>
+          <span class="panel-meta" id="agents-meta"></span>
+        </div>
+        <ul class="agents" id="agents"></ul>
+        <div class="sup" id="supervisor"></div>
+      </section>
+
+      <!-- Fills -->
+      <section class="panel span-2" aria-labelledby="h-fills">
+        <div class="panel-head">
+          <h2 id="h-fills">Recent Fills</h2>
+          <span class="panel-meta" id="fills-meta"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl" id="fills">
+            <thead><tr><th>Time (MT)</th><th>Symbol</th><th>Side</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Notional</th><th class="num">Fee</th><th>Reason</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Events -->
+      <section class="panel" aria-labelledby="h-events">
+        <div class="panel-head">
+          <h2 id="h-events">Recent Events</h2>
+          <span class="panel-meta" id="events-meta"></span>
+        </div>
+        <ol class="events" id="events"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    Simulated paper trading only — no real orders or funds. Data refreshes automatically every 60 seconds.
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>
