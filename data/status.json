@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T12:12:37Z",
+  "generated_at": "2026-12-21T12:35:29Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -186,11 +186,15 @@
       {
         "at": "2026-12-21T12:12:25Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-21T12:27:27Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-21T11:56:10Z",
+    "at": "2026-12-21T12:13:12Z",
     "markets": [
       {
         "symbol": "BTC-USD",
@@ -241,7 +245,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-21T12:12:25Z",
+    "at": "2026-12-21T12:27:27Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -270,7 +274,7 @@
     "vol_target": null
   },
   "risk": {
-    "at": "2026-12-21T12:12:25Z",
+    "at": "2026-12-21T12:27:27Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -311,9 +315,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-21T11:56:10Z",
+      "at": "2026-12-21T12:13:12Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.63
+      "seconds": 0.33
     },
     {
       "id": "research",
@@ -335,7 +339,7 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-21T12:12:25Z",
+      "at": "2026-12-21T12:27:27Z",
       "summary": "no approved strategies yet, all targets flat",
       "seconds": 0.0
     },
@@ -343,7 +347,7 @@
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-21T12:12:25Z",
+      "at": "2026-12-21T12:27:27Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.0
     },
@@ -351,7 +355,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-21T12:12:25Z",
+      "at": "2026-12-21T12:27:27Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.0
     },
@@ -359,13 +363,13 @@
       "id": "chief",
       "label": "Chief of Staff",
       "status": "ok",
-      "at": "2026-12-21T01:44:40Z",
+      "at": "2026-12-21T12:31:22Z",
       "summary": "brief written, 0 items need a decision",
       "seconds": 0.0
     }
   ],
   "supervisor": {
-    "at": "2026-12-21T12:12:35Z",
+    "at": "2026-12-21T12:35:26Z",
     "jobs": [
       {
         "name": "scout",
@@ -384,18 +388,18 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-21T12:12:25Z",
+        "last_run": "2026-12-21T12:27:27Z",
         "running": false
       },
       {
         "name": "chief",
-        "last_run": null,
+        "last_run": "2026-12-21T12:30:30Z",
         "running": false
       }
     ]
   },
   "chief": {
-    "at": "2026-12-21T01:44:40Z",
+    "at": "2026-12-21T12:31:22Z",
     "decisions": []
   },
   "fills": {
