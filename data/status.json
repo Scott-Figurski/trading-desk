@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T03:03:52Z",
+  "generated_at": "2026-12-22T03:17:45Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -406,7 +406,7 @@
     ]
   },
   "scout": {
-    "at": "2026-12-22T02:29:45Z",
+    "at": "2026-12-22T03:10:34Z",
     "markets": [
       {
         "symbol": "BTC-USD",
@@ -527,9 +527,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-22T02:29:45Z",
+      "at": "2026-12-22T03:10:34Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.57
+      "seconds": 0.28
     },
     {
       "id": "research",
@@ -581,7 +581,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-22T03:03:50Z",
+    "at": "2026-12-22T03:14:19Z",
     "jobs": [
       {
         "name": "scout",
