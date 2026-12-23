@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T15:59:48Z",
+  "generated_at": "2026-12-23T16:21:25Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -934,26 +934,34 @@
       {
         "at": "2026-12-23T15:46:34Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-23T16:01:34Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-23T16:16:34Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-23T15:28:22Z",
+    "at": "2026-12-23T16:21:00Z",
     "markets": [
       {
         "symbol": "BTC-USD",
-        "price": 46133.9883,
+        "price": 46716.4414,
         "last_bar": "2026-12-23T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "high",
-        "ann_vol": 0.9726,
+        "ann_vol": 0.966,
         "vol_percentile": 0.9,
         "hurst": 0.55,
         "character": "near random walk (edges are thin)",
-        "mispricing_z": 1.39,
-        "rsi_14": 39.6,
-        "ret_1w": 0.0094,
-        "ret_1m": -0.2163
+        "mispricing_z": 1.51,
+        "rsi_14": 40.7,
+        "ret_1w": 0.0222,
+        "ret_1m": -0.2064
       },
       {
         "symbol": "ETH-USD",
@@ -989,7 +997,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-23T15:46:34Z",
+    "at": "2026-12-23T16:16:34Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1018,7 +1026,7 @@
     "vol_target": null
   },
   "risk": {
-    "at": "2026-12-23T15:46:34Z",
+    "at": "2026-12-23T16:16:34Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1047,7 +1055,7 @@
     "candidates": []
   },
   "validation": {
-    "at": "2026-12-23T10:12:21Z",
+    "at": "2026-12-23T16:13:34Z",
     "research_run": 6,
     "approved_count": 0,
     "rejected_count": 0,
@@ -1059,9 +1067,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-23T15:28:22Z",
+      "at": "2026-12-23T16:21:00Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 4.84
+      "seconds": 0.61
     },
     {
       "id": "research",
@@ -1075,15 +1083,15 @@
       "id": "validate",
       "label": "Validator",
       "status": "ok",
-      "at": "2026-12-23T10:12:21Z",
+      "at": "2026-12-23T16:13:34Z",
       "summary": "0 approved, 0 rejected of 0 candidates",
-      "seconds": 0.0
+      "seconds": 0.01
     },
     {
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-23T15:46:34Z",
+      "at": "2026-12-23T16:16:34Z",
       "summary": "no approved strategies yet, all targets flat",
       "seconds": 0.0
     },
@@ -1091,15 +1099,15 @@
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-23T15:46:34Z",
+      "at": "2026-12-23T16:16:34Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
-      "seconds": 0.01
+      "seconds": 0.0
     },
     {
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-23T15:46:34Z",
+      "at": "2026-12-23T16:16:34Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.0
     },
@@ -1113,11 +1121,11 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-23T15:58:07Z",
+    "at": "2026-12-23T16:21:19Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2026-12-23T15:20:56Z",
+        "last_run": "2026-12-23T16:20:59Z",
         "running": false
       },
       {
@@ -1127,12 +1135,12 @@
       },
       {
         "name": "validate",
-        "last_run": "2026-12-23T10:12:21Z",
+        "last_run": "2026-12-23T16:13:34Z",
         "running": false
       },
       {
         "name": "trade",
-        "last_run": "2026-12-23T15:46:34Z",
+        "last_run": "2026-12-23T16:16:34Z",
         "running": false
       },
       {
