@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T15:33:00Z",
+  "generated_at": "2026-12-23T15:46:35Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -985,7 +985,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-23T15:28:22Z",
+    "at": "2026-12-23T15:46:34Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1079,7 +1079,7 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-23T15:28:22Z",
+      "at": "2026-12-23T15:46:34Z",
       "summary": "no approved strategies yet, all targets flat",
       "seconds": 0.0
     },
@@ -1109,7 +1109,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-23T15:32:04Z",
+    "at": "2026-12-23T15:46:34Z",
     "jobs": [
       {
         "name": "scout",
@@ -1128,8 +1128,8 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-23T15:28:22Z",
-        "running": false
+        "last_run": "2026-12-23T15:46:34Z",
+        "running": true
       },
       {
         "name": "chief",
