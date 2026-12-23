@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T19:20:42Z",
+  "generated_at": "2026-12-23T19:29:32Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -986,52 +986,52 @@
     ]
   },
   "scout": {
-    "at": "2026-12-23T19:13:24Z",
+    "at": "2026-12-23T19:21:08Z",
     "markets": [
       {
         "symbol": "BTC-USD",
-        "price": 46869.0898,
+        "price": 46937.5703,
         "last_bar": "2026-12-23T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "high",
-        "ann_vol": 0.9647,
+        "ann_vol": 0.9642,
         "vol_percentile": 0.9,
         "hurst": 0.55,
         "character": "near random walk (edges are thin)",
-        "mispricing_z": 1.55,
-        "rsi_14": 41.0,
-        "ret_1w": 0.0255,
-        "ret_1m": -0.2038
+        "mispricing_z": 1.56,
+        "rsi_14": 41.2,
+        "ret_1w": 0.027,
+        "ret_1m": -0.2027
       },
       {
         "symbol": "ETH-USD",
-        "price": 1509.99,
+        "price": 1511.76,
         "last_bar": "2026-12-23T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.9232,
+        "ann_vol": 0.9227,
         "vol_percentile": 0.75,
         "hurst": 0.579,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.65,
-        "rsi_14": 46.8,
-        "ret_1w": -0.0032,
-        "ret_1m": -0.0821
+        "mispricing_z": 1.66,
+        "rsi_14": 46.9,
+        "ret_1w": -0.002,
+        "ret_1m": -0.081
       },
       {
         "symbol": "SOL-USD",
-        "price": 59.06,
+        "price": 59.29,
         "last_bar": "2026-12-23T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.98,
+        "ann_vol": 0.9789,
         "vol_percentile": 0.57,
         "hurst": 0.518,
         "character": "mean-reverting (fade extremes)",
-        "mispricing_z": 1.22,
-        "rsi_14": 43.2,
-        "ret_1w": 0.0237,
-        "ret_1m": -0.1616
+        "mispricing_z": 1.25,
+        "rsi_14": 43.6,
+        "ret_1w": 0.0277,
+        "ret_1m": -0.1583
       }
     ],
     "changes": []
@@ -1107,9 +1107,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-23T19:13:24Z",
+      "at": "2026-12-23T19:21:08Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.25
+      "seconds": 0.65
     },
     {
       "id": "research",
@@ -1161,11 +1161,11 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-23T19:20:37Z",
+    "at": "2026-12-23T19:29:26Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2026-12-23T18:21:02Z",
+        "last_run": "2026-12-23T19:21:07Z",
         "running": false
       },
       {
@@ -1181,7 +1181,7 @@
       {
         "name": "trade",
         "last_run": "2026-12-23T19:20:37Z",
-        "running": true
+        "running": false
       },
       {
         "name": "chief",
