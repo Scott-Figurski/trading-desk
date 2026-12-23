@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T10:15:43Z",
+  "generated_at": "2026-12-23T10:35:29Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -854,6 +854,10 @@
       {
         "at": "2026-12-23T10:11:46Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-23T10:26:50Z",
+        "equity": 100000.0
       }
     ]
   },
@@ -909,7 +913,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-23T10:11:46Z",
+    "at": "2026-12-23T10:26:50Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -938,7 +942,7 @@
     "vol_target": null
   },
   "risk": {
-    "at": "2026-12-23T10:11:46Z",
+    "at": "2026-12-23T10:26:50Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1003,7 +1007,7 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-23T10:11:46Z",
+      "at": "2026-12-23T10:26:50Z",
       "summary": "no approved strategies yet, all targets flat",
       "seconds": 0.0
     },
@@ -1011,7 +1015,7 @@
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-23T10:11:46Z",
+      "at": "2026-12-23T10:26:50Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.0
     },
@@ -1019,7 +1023,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-23T10:11:46Z",
+      "at": "2026-12-23T10:26:50Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.0
     },
@@ -1033,7 +1037,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-23T10:15:40Z",
+    "at": "2026-12-23T10:35:25Z",
     "jobs": [
       {
         "name": "scout",
@@ -1052,7 +1056,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-23T10:11:46Z",
+        "last_run": "2026-12-23T10:26:50Z",
         "running": false
       },
       {
