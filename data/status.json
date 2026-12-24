@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T03:59:06Z",
+  "generated_at": "2026-12-24T04:12:39Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1281,7 +1281,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-24T03:58:15Z",
+    "at": "2026-12-24T04:12:37Z",
     "jobs": [
       {
         "name": "scout",
@@ -1301,7 +1301,7 @@
       {
         "name": "trade",
         "last_run": "2026-12-24T03:58:15Z",
-        "running": true
+        "running": false
       },
       {
         "name": "chief",
