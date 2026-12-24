@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T02:58:03Z",
+  "generated_at": "2026-12-24T03:14:52Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1086,6 +1086,10 @@
       {
         "at": "2026-12-24T02:49:46Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-24T03:04:46Z",
+        "equity": 100000.0
       }
     ]
   },
@@ -1141,7 +1145,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-24T02:49:46Z",
+    "at": "2026-12-24T03:04:46Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1170,7 +1174,7 @@
     "vol_target": null
   },
   "risk": {
-    "at": "2026-12-24T02:49:46Z",
+    "at": "2026-12-24T03:04:46Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1189,18 +1193,18 @@
     }
   },
   "research": {
-    "at": "2026-12-23T03:06:24Z",
-    "run_id": 6,
-    "tested": 335,
+    "at": "2026-12-24T03:05:41Z",
+    "run_id": 7,
+    "tested": 269,
     "winners": 0,
-    "seconds": 2399.96,
+    "seconds": 2369.73,
     "candidates_count": 0,
     "candidates_in_universe": 0,
     "candidates": []
   },
   "validation": {
-    "at": "2026-12-24T02:57:01Z",
-    "research_run": 6,
+    "at": "2026-12-24T03:05:41Z",
+    "research_run": 7,
     "approved_count": 0,
     "rejected_count": 0,
     "approved": [],
@@ -1219,15 +1223,15 @@
       "id": "research",
       "label": "Strategy Researcher",
       "status": "ok",
-      "at": "2026-12-23T03:06:24Z",
-      "summary": "335 strategies tested, 0 passed the gate, 0 distinct candidates",
-      "seconds": 2399.99
+      "at": "2026-12-24T03:05:41Z",
+      "summary": "269 strategies tested, 0 passed the gate, 0 distinct candidates",
+      "seconds": 2369.83
     },
     {
       "id": "validate",
       "label": "Validator",
       "status": "ok",
-      "at": "2026-12-24T02:57:01Z",
+      "at": "2026-12-24T03:05:41Z",
       "summary": "0 approved, 0 rejected of 0 candidates",
       "seconds": 0.0
     },
@@ -1235,7 +1239,7 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-24T02:49:46Z",
+      "at": "2026-12-24T03:04:46Z",
       "summary": "no approved strategies yet, all targets flat",
       "seconds": 0.0
     },
@@ -1243,7 +1247,7 @@
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-24T02:49:46Z",
+      "at": "2026-12-24T03:04:46Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.0
     },
@@ -1251,7 +1255,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-24T02:49:46Z",
+      "at": "2026-12-24T03:04:46Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.0
     },
@@ -1265,7 +1269,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-24T02:58:01Z",
+    "at": "2026-12-24T03:14:51Z",
     "jobs": [
       {
         "name": "scout",
@@ -1275,7 +1279,7 @@
       {
         "name": "night_shift",
         "last_run": "2026-12-24T02:04:16Z",
-        "running": true
+        "running": false
       },
       {
         "name": "validate",
@@ -1284,7 +1288,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-24T02:49:46Z",
+        "last_run": "2026-12-24T03:04:46Z",
         "running": false
       },
       {
@@ -1303,8 +1307,14 @@
     "recent": []
   },
   "events": {
-    "total": 9,
+    "total": 10,
     "recent": [
+      {
+        "at": "2026-12-24T03:05:41Z",
+        "agent": "research",
+        "kind": "hunt_done",
+        "message": "269 tested, 0 passed, 0 sent to Validator"
+      },
       {
         "at": "2026-12-23T03:06:24Z",
         "agent": "research",
