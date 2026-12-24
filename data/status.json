@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T01:32:53Z",
+  "generated_at": "2026-12-24T01:42:56Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1070,11 +1070,11 @@
     ]
   },
   "scout": {
-    "at": "2026-12-24T01:15:19Z",
+    "at": "2026-12-24T01:36:33Z",
     "markets": [
       {
         "symbol": "BTC-USD",
-        "price": 47066.9805,
+        "price": 47066.5898,
         "last_bar": "2026-12-24T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "high",
@@ -1089,33 +1089,33 @@
       },
       {
         "symbol": "ETH-USD",
-        "price": 1530.34,
+        "price": 1528.22,
         "last_bar": "2026-12-24T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.9192,
+        "ann_vol": 0.9195,
         "vol_percentile": 0.75,
         "hurst": 0.579,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.78,
-        "rsi_14": 48.4,
-        "ret_1w": 0.0103,
-        "ret_1m": -0.0697
+        "mispricing_z": 1.76,
+        "rsi_14": 48.2,
+        "ret_1w": 0.0089,
+        "ret_1m": -0.071
       },
       {
         "symbol": "SOL-USD",
-        "price": 59.11,
+        "price": 59.08,
         "last_bar": "2026-12-24T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.9798,
+        "ann_vol": 0.9799,
         "vol_percentile": 0.57,
         "hurst": 0.518,
         "character": "mean-reverting (fade extremes)",
-        "mispricing_z": 1.23,
-        "rsi_14": 43.3,
-        "ret_1w": 0.0245,
-        "ret_1m": -0.1609
+        "mispricing_z": 1.22,
+        "rsi_14": 43.2,
+        "ret_1w": 0.024,
+        "ret_1m": -0.1613
       }
     ],
     "changes": []
@@ -1191,9 +1191,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-24T01:15:19Z",
+      "at": "2026-12-24T01:36:33Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.24
+      "seconds": 0.58
     },
     {
       "id": "research",
@@ -1245,12 +1245,12 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-24T01:32:38Z",
+    "at": "2026-12-24T01:36:33Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2026-12-24T00:36:03Z",
-        "running": false
+        "last_run": "2026-12-24T01:36:33Z",
+        "running": true
       },
       {
         "name": "night_shift",
