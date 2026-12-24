@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T00:16:41Z",
+  "generated_at": "2026-12-24T00:36:04Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1050,11 +1050,15 @@
       {
         "at": "2026-12-24T00:11:43Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-24T00:26:43Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-23T23:29:34Z",
+    "at": "2026-12-24T00:18:16Z",
     "markets": [
       {
         "symbol": "BTC-USD",
@@ -1105,7 +1109,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-24T00:11:43Z",
+    "at": "2026-12-24T00:26:43Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1134,7 +1138,7 @@
     "vol_target": null
   },
   "risk": {
-    "at": "2026-12-24T00:11:43Z",
+    "at": "2026-12-24T00:26:43Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1175,9 +1179,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-23T23:29:34Z",
+      "at": "2026-12-24T00:18:16Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 1.21
+      "seconds": 0.44
     },
     {
       "id": "research",
@@ -1199,7 +1203,7 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-24T00:11:43Z",
+      "at": "2026-12-24T00:26:43Z",
       "summary": "no approved strategies yet, all targets flat",
       "seconds": 0.0
     },
@@ -1207,7 +1211,7 @@
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-24T00:11:43Z",
+      "at": "2026-12-24T00:26:43Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.0
     },
@@ -1215,7 +1219,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-24T00:11:43Z",
+      "at": "2026-12-24T00:26:43Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.0
     },
@@ -1229,12 +1233,12 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-24T00:13:30Z",
+    "at": "2026-12-24T00:36:03Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2026-12-23T23:29:33Z",
-        "running": false
+        "last_run": "2026-12-24T00:36:03Z",
+        "running": true
       },
       {
         "name": "night_shift",
@@ -1248,7 +1252,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-24T00:11:43Z",
+        "last_run": "2026-12-24T00:26:43Z",
         "running": false
       },
       {
