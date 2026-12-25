@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T21:31:00Z",
+  "generated_at": "2026-12-25T21:44:07Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1783,13 +1783,13 @@
       "id": "chief",
       "label": "Chief of Staff",
       "status": "ok",
-      "at": "2026-12-25T21:30:02Z",
+      "at": "2026-12-25T21:39:42Z",
       "summary": "brief written, 0 items need a decision",
       "seconds": 0.0
     }
   ],
   "supervisor": {
-    "at": "2026-12-25T21:30:56Z",
+    "at": "2026-12-25T21:44:06Z",
     "jobs": [
       {
         "name": "scout",
@@ -1819,7 +1819,7 @@
     ]
   },
   "chief": {
-    "at": "2026-12-25T21:30:02Z",
+    "at": "2026-12-25T21:39:42Z",
     "decisions": []
   },
   "fills": {
