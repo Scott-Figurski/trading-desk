@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T11:28:22Z",
+  "generated_at": "2026-12-25T11:49:21Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -31,10 +31,6 @@
     "positions_value": 0.0,
     "positions": [],
     "equity_history": [
-      {
-        "at": "2026-12-21T05:00:03Z",
-        "equity": 100000.0
-      },
       {
         "at": "2026-12-21T05:15:13Z",
         "equity": 100000.0
@@ -1490,6 +1486,10 @@
       {
         "at": "2026-12-25T11:16:23Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-25T11:31:23Z",
+        "equity": 100000.0
       }
     ]
   },
@@ -1545,7 +1545,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-25T11:16:23Z",
+    "at": "2026-12-25T11:31:23Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1596,7 +1596,7 @@
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2026-12-25T11:16:23Z",
+    "at": "2026-12-25T11:31:23Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1759,7 +1759,7 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-25T11:16:23Z",
+      "at": "2026-12-25T11:31:23Z",
       "summary": "3 independent bets (0 merged), 0 active, gross target 0%",
       "seconds": 0.04
     },
@@ -1767,7 +1767,7 @@
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-25T11:16:23Z",
+      "at": "2026-12-25T11:31:23Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.02
     },
@@ -1775,7 +1775,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-25T11:16:23Z",
+      "at": "2026-12-25T11:31:23Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.01
     },
@@ -1789,7 +1789,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-25T11:23:26Z",
+    "at": "2026-12-25T11:37:28Z",
     "jobs": [
       {
         "name": "scout",
@@ -1808,7 +1808,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-25T11:16:23Z",
+        "last_run": "2026-12-25T11:31:23Z",
         "running": false
       },
       {
