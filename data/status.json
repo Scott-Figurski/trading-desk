@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T00:19:00Z",
+  "generated_at": "2026-12-25T00:43:04Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1386,62 +1386,70 @@
       {
         "at": "2026-12-25T00:18:25Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-25T00:29:07Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-25T00:30:08Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-25T00:17:25Z",
+    "at": "2026-12-25T00:30:08Z",
     "markets": [
       {
         "symbol": "BTC-USD",
-        "price": 49133.5195,
-        "last_bar": "2026-12-24T00:00:00Z",
+        "price": 49163.7617,
+        "last_bar": "2026-12-25T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.7678,
+        "ann_vol": 0.7684,
         "vol_percentile": 0.78,
         "hurst": 0.55,
         "character": "trending (momentum-friendly)",
         "mispricing_z": 1.99,
         "rsi_14": 47.3,
-        "ret_1w": 0.0444,
-        "ret_1m": -0.0688
+        "ret_1w": 0.045,
+        "ret_1m": -0.0682
       },
       {
         "symbol": "ETH-USD",
-        "price": 1559.79,
-        "last_bar": "2026-12-24T00:00:00Z",
+        "price": 1557.27,
+        "last_bar": "2026-12-25T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.7441,
+        "ann_vol": 0.7434,
         "vol_percentile": 0.54,
         "hurst": 0.579,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.9,
-        "rsi_14": 50.9,
-        "ret_1w": -0.0023,
-        "ret_1m": -0.0318
+        "mispricing_z": 1.89,
+        "rsi_14": 50.7,
+        "ret_1w": -0.0039,
+        "ret_1m": -0.0333
       },
       {
         "symbol": "SOL-USD",
-        "price": 61.16,
-        "last_bar": "2026-12-24T00:00:00Z",
+        "price": 61.12,
+        "last_bar": "2026-12-25T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.6938,
+        "ann_vol": 0.6932,
         "vol_percentile": 0.26,
         "hurst": 0.518,
         "character": "mean-reverting (fade extremes)",
-        "mispricing_z": 1.47,
-        "rsi_14": 47.9,
-        "ret_1w": 0.0146,
-        "ret_1m": -0.111
+        "mispricing_z": 1.46,
+        "rsi_14": 47.8,
+        "ret_1w": 0.0139,
+        "ret_1m": -0.1116
       }
     ],
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-25T00:18:25Z",
+    "at": "2026-12-25T00:30:08Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1470,7 +1478,7 @@
     "vol_target": null
   },
   "risk": {
-    "at": "2026-12-25T00:18:25Z",
+    "at": "2026-12-25T00:30:08Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1499,7 +1507,7 @@
     "candidates": []
   },
   "validation": {
-    "at": "2026-12-24T22:16:39Z",
+    "at": "2026-12-25T00:30:10Z",
     "research_run": 7,
     "approved_count": 0,
     "rejected_count": 0,
@@ -1511,9 +1519,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-25T00:17:25Z",
+      "at": "2026-12-25T00:30:08Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.05
+      "seconds": 0.17
     },
     {
       "id": "research",
@@ -1527,15 +1535,15 @@
       "id": "validate",
       "label": "Validator",
       "status": "ok",
-      "at": "2026-12-24T22:16:39Z",
+      "at": "2026-12-25T00:30:10Z",
       "summary": "0 approved, 0 rejected of 0 candidates",
-      "seconds": 0.07
+      "seconds": 0.0
     },
     {
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-25T00:18:25Z",
+      "at": "2026-12-25T00:30:08Z",
       "summary": "no approved strategies yet, all targets flat",
       "seconds": 0.0
     },
@@ -1543,7 +1551,7 @@
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-25T00:18:25Z",
+      "at": "2026-12-25T00:30:08Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.0
     },
@@ -1551,7 +1559,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-25T00:18:25Z",
+      "at": "2026-12-25T00:30:08Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.0
     },
@@ -1565,31 +1573,31 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-25T00:18:55Z",
+    "at": "2026-12-25T00:43:00Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2026-12-25T00:17:25Z",
+        "last_run": "2026-12-25T00:30:08Z",
         "running": false
       },
       {
         "name": "night_shift",
-        "last_run": "2026-12-24T02:04:16Z",
+        "last_run": null,
         "running": false
       },
       {
         "name": "validate",
-        "last_run": "2026-12-24T22:16:39Z",
+        "last_run": "2026-12-25T00:30:08Z",
         "running": false
       },
       {
         "name": "trade",
-        "last_run": "2026-12-25T00:18:25Z",
+        "last_run": "2026-12-25T00:30:08Z",
         "running": false
       },
       {
         "name": "chief",
-        "last_run": "2026-12-24T21:30:00Z",
+        "last_run": null,
         "running": false
       }
     ]
@@ -1603,8 +1611,32 @@
     "recent": []
   },
   "events": {
-    "total": 11,
+    "total": 15,
     "recent": [
+      {
+        "at": "2026-12-25T00:30:08Z",
+        "agent": "supervisor",
+        "kind": "start",
+        "message": "desk started with 5 schedules"
+      },
+      {
+        "at": "2026-12-25T00:30:01Z",
+        "agent": "supervisor",
+        "kind": "stop",
+        "message": "desk stopped"
+      },
+      {
+        "at": "2026-12-25T00:29:07Z",
+        "agent": "supervisor",
+        "kind": "start",
+        "message": "desk started with 5 schedules"
+      },
+      {
+        "at": "2026-12-25T00:29:03Z",
+        "agent": "supervisor",
+        "kind": "stop",
+        "message": "desk stopped"
+      },
       {
         "at": "2026-12-24T07:59:00Z",
         "agent": "scout",
