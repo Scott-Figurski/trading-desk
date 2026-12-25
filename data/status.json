@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T03:30:19Z",
+  "generated_at": "2026-12-25T03:44:44Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1434,62 +1434,66 @@
       {
         "at": "2026-12-25T03:25:36Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-25T03:44:16Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-25T03:15:53Z",
+    "at": "2026-12-25T03:44:16Z",
     "markets": [
       {
         "symbol": "BTC-USD",
-        "price": 49514.9805,
+        "price": 49417.5508,
         "last_bar": "2026-12-25T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.7768,
+        "ann_vol": 0.7743,
         "vol_percentile": 0.79,
         "hurst": 0.55,
         "character": "near random walk (edges are thin)",
-        "mispricing_z": 2.06,
-        "rsi_14": 48.2,
-        "ret_1w": 0.0525,
-        "ret_1m": -0.0615
+        "mispricing_z": 2.04,
+        "rsi_14": 48.0,
+        "ret_1w": 0.0504,
+        "ret_1m": -0.0634
       },
       {
         "symbol": "ETH-USD",
-        "price": 1566.85,
+        "price": 1565.41,
         "last_bar": "2026-12-25T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.7465,
+        "ann_vol": 0.7459,
         "vol_percentile": 0.55,
         "hurst": 0.579,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.94,
-        "rsi_14": 51.5,
-        "ret_1w": 0.0022,
-        "ret_1m": -0.0274
+        "mispricing_z": 1.93,
+        "rsi_14": 51.4,
+        "ret_1w": 0.0013,
+        "ret_1m": -0.0283
       },
       {
         "symbol": "SOL-USD",
-        "price": 61.51,
+        "price": 61.33,
         "last_bar": "2026-12-25T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.6992,
+        "ann_vol": 0.6963,
         "vol_percentile": 0.27,
         "hurst": 0.518,
         "character": "mean-reverting (fade extremes)",
-        "mispricing_z": 1.51,
-        "rsi_14": 48.6,
-        "ret_1w": 0.0204,
-        "ret_1m": -0.1059
+        "mispricing_z": 1.49,
+        "rsi_14": 48.2,
+        "ret_1w": 0.0174,
+        "ret_1m": -0.1085
       }
     ],
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-25T03:25:36Z",
+    "at": "2026-12-25T03:44:16Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1540,7 +1544,7 @@
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2026-12-25T03:25:36Z",
+    "at": "2026-12-25T03:44:16Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1679,9 +1683,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-25T03:15:53Z",
+      "at": "2026-12-25T03:44:16Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.25
+      "seconds": 0.49
     },
     {
       "id": "research",
@@ -1703,25 +1707,25 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-25T03:25:36Z",
+      "at": "2026-12-25T03:44:16Z",
       "summary": "3 independent bets (0 merged), 0 active, gross target 0%",
-      "seconds": 0.14
+      "seconds": 0.33
     },
     {
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-25T03:25:36Z",
+      "at": "2026-12-25T03:44:16Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
-      "seconds": 0.04
+      "seconds": 0.01
     },
     {
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-25T03:25:36Z",
+      "at": "2026-12-25T03:44:16Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
-      "seconds": 0.02
+      "seconds": 0.01
     },
     {
       "id": "chief",
@@ -1733,11 +1737,11 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-25T03:30:15Z",
+    "at": "2026-12-25T03:44:40Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2026-12-25T02:36:04Z",
+        "last_run": "2026-12-25T03:44:15Z",
         "running": false
       },
       {
@@ -1752,7 +1756,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-25T03:25:35Z",
+        "last_run": "2026-12-25T03:44:15Z",
         "running": false
       },
       {
