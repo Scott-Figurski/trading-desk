@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T03:58:40Z",
+  "generated_at": "2026-12-25T04:18:41Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1438,11 +1438,19 @@
       {
         "at": "2026-12-25T03:44:16Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-25T03:59:18Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-25T04:15:50Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-25T03:44:16Z",
+    "at": "2026-12-25T04:12:19Z",
     "markets": [
       {
         "symbol": "BTC-USD",
@@ -1493,7 +1501,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-25T03:44:16Z",
+    "at": "2026-12-25T04:15:50Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1544,7 +1552,7 @@
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2026-12-25T03:44:16Z",
+    "at": "2026-12-25T04:15:50Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1683,9 +1691,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-25T03:44:16Z",
+      "at": "2026-12-25T04:12:19Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.49
+      "seconds": 0.38
     },
     {
       "id": "research",
@@ -1707,23 +1715,23 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-25T03:44:16Z",
+      "at": "2026-12-25T04:15:50Z",
       "summary": "3 independent bets (0 merged), 0 active, gross target 0%",
-      "seconds": 0.33
+      "seconds": 0.07
     },
     {
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-25T03:44:16Z",
+      "at": "2026-12-25T04:15:50Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
-      "seconds": 0.01
+      "seconds": 0.02
     },
     {
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-25T03:44:16Z",
+      "at": "2026-12-25T04:15:50Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.01
     },
@@ -1737,7 +1745,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-25T03:58:38Z",
+    "at": "2026-12-25T04:15:50Z",
     "jobs": [
       {
         "name": "scout",
@@ -1756,8 +1764,8 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-25T03:44:15Z",
-        "running": false
+        "last_run": "2026-12-25T04:15:50Z",
+        "running": true
       },
       {
         "name": "chief",
