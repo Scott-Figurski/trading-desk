@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T21:04:50Z",
+  "generated_at": "2026-12-25T21:14:29Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1494,11 +1494,11 @@
     ]
   },
   "scout": {
-    "at": "2026-12-25T20:16:55Z",
+    "at": "2026-12-25T21:14:27Z",
     "markets": [
       {
         "symbol": "BTC-USD",
-        "price": 49345.0195,
+        "price": 49330.9297,
         "last_bar": "2026-12-25T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
@@ -1506,14 +1506,14 @@
         "vol_percentile": 0.76,
         "hurst": 0.551,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.94,
+        "mispricing_z": 1.93,
         "rsi_14": 47.8,
-        "ret_1w": 0.0633,
-        "ret_1m": 0.0879
+        "ret_1w": 0.063,
+        "ret_1m": 0.0876
       },
       {
         "symbol": "ETH-USD",
-        "price": 1573.14,
+        "price": 1573.76,
         "last_bar": "2026-12-25T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
@@ -1523,8 +1523,8 @@
         "character": "trending (momentum-friendly)",
         "mispricing_z": 1.9,
         "rsi_14": 52.1,
-        "ret_1w": 0.0214,
-        "ret_1m": 0.1138
+        "ret_1w": 0.0218,
+        "ret_1m": 0.1143
       },
       {
         "symbol": "SOL-USD",
@@ -1735,9 +1735,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-25T20:16:55Z",
+      "at": "2026-12-25T21:14:27Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.27
+      "seconds": 0.33
     },
     {
       "id": "research",
@@ -1789,7 +1789,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-25T21:04:47Z",
+    "at": "2026-12-25T21:14:27Z",
     "jobs": [
       {
         "name": "scout",
