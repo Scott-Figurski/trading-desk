@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T23:59:04Z",
+  "generated_at": "2026-12-26T00:13:53Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -31,10 +31,6 @@
     "positions_value": 0.0,
     "positions": [],
     "equity_history": [
-      {
-        "at": "2026-12-21T17:48:16Z",
-        "equity": 100000.0
-      },
       {
         "at": "2026-12-21T18:04:28Z",
         "equity": 100000.0
@@ -1490,6 +1486,10 @@
       {
         "at": "2026-12-25T23:55:57Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-26T00:12:19Z",
+        "equity": 100000.0
       }
     ]
   },
@@ -1545,7 +1545,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-25T23:55:57Z",
+    "at": "2026-12-26T00:12:19Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1596,7 +1596,7 @@
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2026-12-25T23:55:57Z",
+    "at": "2026-12-26T00:12:19Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1759,15 +1759,15 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-25T23:55:57Z",
+      "at": "2026-12-26T00:12:19Z",
       "summary": "3 independent bets (0 merged), 0 active, gross target 0%",
-      "seconds": 0.07
+      "seconds": 0.1
     },
     {
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-25T23:55:57Z",
+      "at": "2026-12-26T00:12:19Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.02
     },
@@ -1775,7 +1775,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-25T23:55:57Z",
+      "at": "2026-12-26T00:12:19Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.01
     },
@@ -1783,13 +1783,13 @@
       "id": "chief",
       "label": "Chief of Staff",
       "status": "ok",
-      "at": "2026-12-25T21:39:42Z",
+      "at": "2026-12-26T00:00:03Z",
       "summary": "brief written, 0 items need a decision",
       "seconds": 0.0
     }
   ],
   "supervisor": {
-    "at": "2026-12-25T23:59:03Z",
+    "at": "2026-12-26T00:13:49Z",
     "jobs": [
       {
         "name": "scout",
@@ -1808,7 +1808,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-25T23:55:56Z",
+        "last_run": "2026-12-26T00:12:19Z",
         "running": false
       },
       {
@@ -1819,7 +1819,7 @@
     ]
   },
   "chief": {
-    "at": "2026-12-25T21:39:42Z",
+    "at": "2026-12-26T00:00:03Z",
     "decisions": []
   },
   "fills": {
