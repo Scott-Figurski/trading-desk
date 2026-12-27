@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T02:47:22Z",
+  "generated_at": "2026-12-27T03:06:19Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -31,10 +31,6 @@
     "positions_value": 0.0,
     "positions": [],
     "equity_history": [
-      {
-        "at": "2026-12-22T19:50:41Z",
-        "equity": 100000.0
-      },
       {
         "at": "2026-12-22T20:12:58Z",
         "equity": 100000.0
@@ -1490,6 +1486,10 @@
       {
         "at": "2026-12-27T02:47:19Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-27T03:03:03Z",
+        "equity": 100000.0
       }
     ]
   },
@@ -1545,7 +1545,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-27T02:47:19Z",
+    "at": "2026-12-27T03:03:03Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1589,7 +1589,7 @@
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2026-12-27T02:47:19Z",
+    "at": "2026-12-27T03:03:03Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1608,41 +1608,73 @@
     }
   },
   "research": {
-    "at": "2026-12-26T02:59:45Z",
-    "run_id": 9,
-    "tested": 361,
-    "winners": 2,
-    "seconds": 2088.32,
-    "candidates_count": 2,
-    "candidates_in_universe": 2,
+    "at": "2026-12-27T03:03:04Z",
+    "run_id": 10,
+    "tested": 317,
+    "winners": 4,
+    "seconds": 2201.75,
+    "candidates_count": 4,
+    "candidates_in_universe": 4,
     "candidates": [
       {
-        "id": "53d913f913f5",
+        "id": "4326c448a5ab",
         "symbol": "BTC-USD",
-        "name": "donchian20_regime_trail",
-        "agent": "momentum_hunter",
-        "thesis": "A close through the prior 20-day high or low is the stop-cascade trigger in BTC. Taking it only with the 50/200 SMA stack drops the counter-trend fakeouts that wrecked unfiltered turtles, while a 10-day opposite extreme harvests the burst…",
-        "sharpe_is": 1.352,
-        "sharpe_oos": 0.524,
-        "dsr": 0.519,
+        "name": "donchian20_sma200_cap",
+        "agent": "evolver",
+        "thesis": "A close through the prior 20-day high is where BTC CTA and leveraged-stop flows cluster. Long-only above the 200-day MA drops bear fakeouts that wrecked two-sided turtles; a 20-day MA exit, 5% stop and 15-bar cap harvest the impulse before…",
+        "sharpe_is": 1.371,
+        "sharpe_oos": 0.895,
+        "dsr": 0.778,
         "trades": 81,
-        "score": 0.406,
+        "score": 0.859,
         "weight": null,
         "signal": null,
         "failed_checks": [],
         "reason": null
       },
       {
-        "id": "ecfcd96e9f61",
+        "id": "53d913f913f5",
+        "symbol": "BTC-USD",
+        "name": "donchian20_regime_trail",
+        "agent": "momentum_hunter",
+        "thesis": "A close through the prior 20-day high or low is the stop-cascade trigger in BTC. Taking it only with the 50/200 SMA stack drops the counter-trend fakeouts that wrecked unfiltered turtles, while a 10-day opposite extreme harvests the burst…",
+        "sharpe_is": 1.354,
+        "sharpe_oos": 0.518,
+        "dsr": 0.624,
+        "trades": 81,
+        "score": 0.486,
+        "weight": null,
+        "signal": null,
+        "failed_checks": [],
+        "reason": null
+      },
+      {
+        "id": "736c934bf1dd",
+        "symbol": "BTC-USD",
+        "name": "rsi60_sma100_thrust",
+        "agent": "momentum_hunter",
+        "thesis": "RSI(14) crossing 60 while price holds the 100-day MA is the shift from neutral to trending-up participation. In a momentum-friendly market that state persists for days to weeks; exiting on RSI back below 50 or loss of the 20-day MA cuts th…",
+        "sharpe_is": 1.259,
+        "sharpe_oos": 0.575,
+        "dsr": 0.54,
+        "trades": 88,
+        "score": 0.445,
+        "weight": null,
+        "signal": null,
+        "failed_checks": [],
+        "reason": null
+      },
+      {
+        "id": "4181ad20fe3f",
         "symbol": "ETH-USD",
-        "name": "atr5_pct_nr_break",
+        "name": "bb_adx_coil_break",
         "agent": "volatility_breakout",
-        "thesis": "A 5-day ATR in the lowest 20% of its 100-day history is an NR-style micro-coil. Breaking the 5-day range with the 50-day trend starts a short-lived expansion that crypto news and leverage typically resolve within days; a 2-ATR(5) chandelie…",
-        "sharpe_is": 1.201,
-        "sharpe_oos": 0.565,
-        "dsr": 0.608,
-        "trades": 32,
-        "score": 0.489,
+        "thesis": "Bollinger compression plus low ADX identifies a true no-trend coil rather than a quiet trend; a close outside the 20,2 bands is the regime shift into expansion, exited when price gives back a full ATR through the mean.",
+        "sharpe_is": 1.139,
+        "sharpe_oos": 1.043,
+        "dsr": 0.401,
+        "trades": 43,
+        "score": 0.448,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1651,11 +1683,27 @@
     ]
   },
   "validation": {
-    "at": "2026-12-27T00:49:17Z",
-    "research_run": 9,
-    "approved_count": 2,
+    "at": "2026-12-27T03:03:04Z",
+    "research_run": 10,
+    "approved_count": 4,
     "rejected_count": 0,
     "approved": [
+      {
+        "id": "4326c448a5ab",
+        "symbol": "BTC-USD",
+        "name": "donchian20_sma200_cap",
+        "agent": "evolver",
+        "thesis": null,
+        "sharpe_is": null,
+        "sharpe_oos": 1.043,
+        "dsr": null,
+        "trades": 81,
+        "score": 0.859,
+        "weight": null,
+        "signal": null,
+        "failed_checks": [],
+        "reason": null
+      },
       {
         "id": "53d913f913f5",
         "symbol": "BTC-USD",
@@ -1666,23 +1714,39 @@
         "sharpe_oos": 0.597,
         "dsr": null,
         "trades": 81,
-        "score": 0.406,
+        "score": 0.486,
         "weight": null,
         "signal": null,
         "failed_checks": [],
         "reason": null
       },
       {
-        "id": "ecfcd96e9f61",
+        "id": "736c934bf1dd",
+        "symbol": "BTC-USD",
+        "name": "rsi60_sma100_thrust",
+        "agent": "momentum_hunter",
+        "thesis": null,
+        "sharpe_is": null,
+        "sharpe_oos": 0.649,
+        "dsr": null,
+        "trades": 88,
+        "score": 0.445,
+        "weight": null,
+        "signal": null,
+        "failed_checks": [],
+        "reason": null
+      },
+      {
+        "id": "4181ad20fe3f",
         "symbol": "ETH-USD",
-        "name": "atr5_pct_nr_break",
+        "name": "bb_adx_coil_break",
         "agent": "volatility_breakout",
         "thesis": null,
         "sharpe_is": null,
-        "sharpe_oos": 0.662,
+        "sharpe_oos": 1.241,
         "dsr": null,
-        "trades": 32,
-        "score": 0.489,
+        "trades": 43,
+        "score": 0.448,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1704,31 +1768,31 @@
       "id": "research",
       "label": "Strategy Researcher",
       "status": "ok",
-      "at": "2026-12-26T02:59:45Z",
-      "summary": "361 strategies tested, 2 passed the gate, 2 distinct candidates",
-      "seconds": 2088.42
+      "at": "2026-12-27T03:03:04Z",
+      "summary": "317 strategies tested, 4 passed the gate, 4 distinct candidates",
+      "seconds": 2201.79
     },
     {
       "id": "validate",
       "label": "Validator",
       "status": "ok",
-      "at": "2026-12-27T00:49:17Z",
-      "summary": "2 approved, 0 rejected of 2 candidates",
-      "seconds": 0.08
+      "at": "2026-12-27T03:03:04Z",
+      "summary": "4 approved, 0 rejected of 4 candidates",
+      "seconds": 0.04
     },
     {
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-27T02:47:19Z",
+      "at": "2026-12-27T03:03:03Z",
       "summary": "2 independent bets (0 merged), 0 active, gross target 0%",
-      "seconds": 0.24
+      "seconds": 0.08
     },
     {
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-27T02:47:19Z",
+      "at": "2026-12-27T03:03:03Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.05
     },
@@ -1736,7 +1800,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-27T02:47:19Z",
+      "at": "2026-12-27T03:03:03Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.02
     },
@@ -1750,7 +1814,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-27T02:47:18Z",
+    "at": "2026-12-27T03:03:03Z",
     "jobs": [
       {
         "name": "scout",
@@ -1769,7 +1833,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-27T02:47:18Z",
+        "last_run": "2026-12-27T03:03:03Z",
         "running": true
       },
       {
@@ -1788,8 +1852,14 @@
     "recent": []
   },
   "events": {
-    "total": 18,
+    "total": 19,
     "recent": [
+      {
+        "at": "2026-12-27T03:03:04Z",
+        "agent": "research",
+        "kind": "hunt_done",
+        "message": "317 tested, 4 passed, 4 sent to Validator"
+      },
       {
         "at": "2026-12-26T07:17:56Z",
         "agent": "scout",
