@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T01:59:26Z",
+  "generated_at": "2026-12-27T02:17:56Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -31,10 +31,6 @@
     "positions_value": 0.0,
     "positions": [],
     "equity_history": [
-      {
-        "at": "2026-12-22T19:04:12Z",
-        "equity": 100000.0
-      },
       {
         "at": "2026-12-22T19:19:15Z",
         "equity": 100000.0
@@ -1490,41 +1486,45 @@
       {
         "at": "2026-12-27T01:57:31Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-27T02:14:00Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-27T01:30:24Z",
+    "at": "2026-12-27T02:15:26Z",
     "markets": [
       {
         "symbol": "BTC-USD",
-        "price": 49190.2617,
+        "price": 49180.8594,
         "last_bar": "2026-12-27T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.6574,
+        "ann_vol": 0.6575,
         "vol_percentile": 0.69,
         "hurst": 0.551,
         "character": "trending (momentum-friendly)",
         "mispricing_z": 1.8,
-        "rsi_14": 47.5,
-        "ret_1w": 0.0935,
-        "ret_1m": 0.1435
+        "rsi_14": 47.4,
+        "ret_1w": 0.0933,
+        "ret_1m": 0.1433
       },
       {
         "symbol": "ETH-USD",
-        "price": 1576.23,
+        "price": 1576.8199,
         "last_bar": "2026-12-27T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.6143,
+        "ann_vol": 0.6141,
         "vol_percentile": 0.36,
         "hurst": 0.579,
         "character": "trending (momentum-friendly)",
         "mispricing_z": 1.81,
         "rsi_14": 52.2,
-        "ret_1w": 0.061,
-        "ret_1m": 0.187
+        "ret_1w": 0.0613,
+        "ret_1m": 0.1875
       },
       {
         "symbol": "SOL-USD",
@@ -1545,7 +1545,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-27T01:57:31Z",
+    "at": "2026-12-27T02:14:00Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1589,7 +1589,7 @@
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2026-12-27T01:57:31Z",
+    "at": "2026-12-27T02:14:00Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1696,9 +1696,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-27T01:30:24Z",
+      "at": "2026-12-27T02:15:26Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.31
+      "seconds": 0.47
     },
     {
       "id": "research",
@@ -1720,15 +1720,15 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-27T01:57:31Z",
+      "at": "2026-12-27T02:14:00Z",
       "summary": "2 independent bets (0 merged), 0 active, gross target 0%",
-      "seconds": 0.06
+      "seconds": 0.52
     },
     {
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-27T01:57:31Z",
+      "at": "2026-12-27T02:14:00Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.03
     },
@@ -1736,7 +1736,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-27T01:57:31Z",
+      "at": "2026-12-27T02:14:00Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.01
     },
@@ -1750,7 +1750,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-27T01:59:21Z",
+    "at": "2026-12-27T02:17:51Z",
     "jobs": [
       {
         "name": "scout",
@@ -1759,8 +1759,8 @@
       },
       {
         "name": "night_shift",
-        "last_run": "2026-12-26T02:03:00Z",
-        "running": false
+        "last_run": "2026-12-27T02:00:01Z",
+        "running": true
       },
       {
         "name": "validate",
@@ -1769,7 +1769,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-27T01:57:31Z",
+        "last_run": "2026-12-27T02:14:00Z",
         "running": false
       },
       {
