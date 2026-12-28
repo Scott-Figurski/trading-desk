@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T02:58:06Z",
+  "generated_at": "2026-12-28T03:13:22Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -31,10 +31,6 @@
     "positions_value": 0.0,
     "positions": [],
     "equity_history": [
-      {
-        "at": "2026-12-23T19:35:41Z",
-        "equity": 100000.0
-      },
       {
         "at": "2026-12-23T19:51:35Z",
         "equity": 100000.0
@@ -1490,11 +1486,15 @@
       {
         "at": "2026-12-28T02:52:06Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-28T03:07:06Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-28T02:17:37Z",
+    "at": "2026-12-28T03:12:38Z",
     "markets": [
       {
         "symbol": "BTC-USD",
@@ -1545,7 +1545,7 @@
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-28T02:52:06Z",
+    "at": "2026-12-28T03:07:06Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1578,17 +1578,17 @@
         "signal": 0.0
       },
       {
-        "id": "53d913f913f5",
-        "symbol": "BTC-USD",
-        "name": "donchian20_regime_trail",
-        "weight": 0.2994,
-        "signal": 0.0
-      },
-      {
         "id": "4181ad20fe3f",
         "symbol": "ETH-USD",
         "name": "bb_adx_coil_break",
-        "weight": 0.1691,
+        "weight": 0.1984,
+        "signal": 0.0
+      },
+      {
+        "id": "8a97b19e4c64",
+        "symbol": "BTC-USD",
+        "name": "Weekend golden RSI cluster",
+        "weight": 0.3,
         "signal": 0.0
       }
     ],
@@ -1596,7 +1596,7 @@
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2026-12-28T02:52:06Z",
+    "at": "2026-12-28T03:07:06Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1615,11 +1615,11 @@
     }
   },
   "research": {
-    "at": "2026-12-27T03:03:04Z",
-    "run_id": 10,
-    "tested": 317,
-    "winners": 4,
-    "seconds": 2201.75,
+    "at": "2026-12-28T03:05:05Z",
+    "run_id": 11,
+    "tested": 307,
+    "winners": 7,
+    "seconds": 2166.82,
     "candidates_count": 4,
     "candidates_in_universe": 4,
     "candidates": [
@@ -1629,27 +1629,11 @@
         "name": "donchian20_sma200_cap",
         "agent": "evolver",
         "thesis": "A close through the prior 20-day high is where BTC CTA and leveraged-stop flows cluster. Long-only above the 200-day MA drops bear fakeouts that wrecked two-sided turtles; a 20-day MA exit, 5% stop and 15-bar cap harvest the impulse before…",
-        "sharpe_is": 1.371,
-        "sharpe_oos": 0.895,
-        "dsr": 0.778,
+        "sharpe_is": 1.38,
+        "sharpe_oos": 0.862,
+        "dsr": 0.869,
         "trades": 81,
-        "score": 0.859,
-        "weight": null,
-        "signal": null,
-        "failed_checks": [],
-        "reason": null
-      },
-      {
-        "id": "53d913f913f5",
-        "symbol": "BTC-USD",
-        "name": "donchian20_regime_trail",
-        "agent": "momentum_hunter",
-        "thesis": "A close through the prior 20-day high or low is the stop-cascade trigger in BTC. Taking it only with the 50/200 SMA stack drops the counter-trend fakeouts that wrecked unfiltered turtles, while a 10-day opposite extreme harvests the burst…",
-        "sharpe_is": 1.354,
-        "sharpe_oos": 0.518,
-        "dsr": 0.624,
-        "trades": 81,
-        "score": 0.486,
+        "score": 0.947,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1663,9 +1647,25 @@
         "thesis": "RSI(14) crossing 60 while price holds the 100-day MA is the shift from neutral to trending-up participation. In a momentum-friendly market that state persists for days to weeks; exiting on RSI back below 50 or loss of the 20-day MA cuts th…",
         "sharpe_is": 1.259,
         "sharpe_oos": 0.575,
-        "dsr": 0.54,
+        "dsr": 0.675,
         "trades": 88,
-        "score": 0.445,
+        "score": 0.556,
+        "weight": null,
+        "signal": null,
+        "failed_checks": [],
+        "reason": null
+      },
+      {
+        "id": "8a97b19e4c64",
+        "symbol": "BTC-USD",
+        "name": "Weekend golden RSI cluster",
+        "agent": "seasonality_miner",
+        "thesis": "Saturday retail bid (t=2.12) plus Monday institutions (t=2.77) is a structural 24/7 flow into the week-open, enough to clear 40bps 2x costs. Requiring a 50/200 golden cross and RSI above 50 keeps the trade in participation regimes and out…",
+        "sharpe_is": 1.009,
+        "sharpe_oos": 0.865,
+        "dsr": 0.466,
+        "trades": 194,
+        "score": 0.371,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1679,9 +1679,9 @@
         "thesis": "Bollinger compression plus low ADX identifies a true no-trend coil rather than a quiet trend; a close outside the 20,2 bands is the regime shift into expansion, exited when price gives back a full ATR through the mean.",
         "sharpe_is": 1.139,
         "sharpe_oos": 1.043,
-        "dsr": 0.401,
+        "dsr": 0.49,
         "trades": 43,
-        "score": 0.448,
+        "score": 0.547,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1690,8 +1690,8 @@
     ]
   },
   "validation": {
-    "at": "2026-12-28T02:53:40Z",
-    "research_run": 10,
+    "at": "2026-12-28T03:05:05Z",
+    "research_run": 11,
     "approved_count": 4,
     "rejected_count": 0,
     "approved": [
@@ -1705,23 +1705,7 @@
         "sharpe_oos": 1.003,
         "dsr": null,
         "trades": 81,
-        "score": 0.859,
-        "weight": null,
-        "signal": null,
-        "failed_checks": [],
-        "reason": null
-      },
-      {
-        "id": "53d913f913f5",
-        "symbol": "BTC-USD",
-        "name": "donchian20_regime_trail",
-        "agent": "momentum_hunter",
-        "thesis": null,
-        "sharpe_is": null,
-        "sharpe_oos": 0.565,
-        "dsr": null,
-        "trades": 81,
-        "score": 0.486,
+        "score": 0.947,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1737,7 +1721,23 @@
         "sharpe_oos": 0.649,
         "dsr": null,
         "trades": 88,
-        "score": 0.445,
+        "score": 0.556,
+        "weight": null,
+        "signal": null,
+        "failed_checks": [],
+        "reason": null
+      },
+      {
+        "id": "8a97b19e4c64",
+        "symbol": "BTC-USD",
+        "name": "Weekend golden RSI cluster",
+        "agent": "seasonality_miner",
+        "thesis": null,
+        "sharpe_is": null,
+        "sharpe_oos": 0.928,
+        "dsr": null,
+        "trades": 194,
+        "score": 0.371,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1753,7 +1753,7 @@
         "sharpe_oos": 1.241,
         "dsr": null,
         "trades": 43,
-        "score": 0.448,
+        "score": 0.547,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1767,47 +1767,47 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-28T02:17:37Z",
+      "at": "2026-12-28T03:12:38Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.99
+      "seconds": 0.29
     },
     {
       "id": "research",
       "label": "Strategy Researcher",
       "status": "ok",
-      "at": "2026-12-27T03:03:04Z",
-      "summary": "317 strategies tested, 4 passed the gate, 4 distinct candidates",
-      "seconds": 2201.79
+      "at": "2026-12-28T03:05:05Z",
+      "summary": "307 strategies tested, 7 passed the gate, 4 distinct candidates",
+      "seconds": 2166.86
     },
     {
       "id": "validate",
       "label": "Validator",
       "status": "ok",
-      "at": "2026-12-28T02:53:40Z",
+      "at": "2026-12-28T03:05:05Z",
       "summary": "4 approved, 0 rejected of 4 candidates",
-      "seconds": 0.32
+      "seconds": 0.17
     },
     {
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-28T02:52:06Z",
+      "at": "2026-12-28T03:07:06Z",
       "summary": "3 independent bets (1 merged), 0 active, gross target 0%",
-      "seconds": 0.09
+      "seconds": 0.03
     },
     {
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-28T02:52:06Z",
+      "at": "2026-12-28T03:07:06Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
-      "seconds": 0.03
+      "seconds": 0.02
     },
     {
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-28T02:52:06Z",
+      "at": "2026-12-28T03:07:06Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.01
     },
@@ -1821,7 +1821,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-28T02:58:01Z",
+    "at": "2026-12-28T03:13:16Z",
     "jobs": [
       {
         "name": "scout",
@@ -1831,7 +1831,7 @@
       {
         "name": "night_shift",
         "last_run": "2026-12-28T02:00:01Z",
-        "running": true
+        "running": false
       },
       {
         "name": "validate",
@@ -1840,7 +1840,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-28T02:52:06Z",
+        "last_run": "2026-12-28T03:07:06Z",
         "running": false
       },
       {
@@ -1859,8 +1859,14 @@
     "recent": []
   },
   "events": {
-    "total": 19,
+    "total": 20,
     "recent": [
+      {
+        "at": "2026-12-28T03:05:05Z",
+        "agent": "research",
+        "kind": "hunt_done",
+        "message": "307 tested, 7 passed, 4 sent to Validator"
+      },
       {
         "at": "2026-12-27T03:03:04Z",
         "agent": "research",
