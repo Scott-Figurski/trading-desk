@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T15:12:13Z",
+  "generated_at": "2026-12-28T15:25:17Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1494,37 +1494,37 @@
     ]
   },
   "scout": {
-    "at": "2026-12-28T14:31:36Z",
+    "at": "2026-12-28T15:23:50Z",
     "markets": [
       {
         "symbol": "BTC-USD",
-        "price": 48596.8281,
+        "price": 48577.4609,
         "last_bar": "2026-12-28T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.6548,
+        "ann_vol": 0.6549,
         "vol_percentile": 0.69,
         "hurst": 0.552,
         "character": "trending (momentum-friendly)",
         "mispricing_z": 1.56,
         "rsi_14": 45.8,
-        "ret_1w": 0.034,
-        "ret_1m": 0.0252
+        "ret_1w": 0.0336,
+        "ret_1m": 0.0248
       },
       {
         "symbol": "ETH-USD",
-        "price": 1543.65,
+        "price": 1539.86,
         "last_bar": "2026-12-28T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.6219,
+        "ann_vol": 0.6239,
         "vol_percentile": 0.37,
         "hurst": 0.579,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.47,
-        "rsi_14": 48.8,
-        "ret_1w": 0.0128,
-        "ret_1m": 0.0704
+        "mispricing_z": 1.45,
+        "rsi_14": 48.5,
+        "ret_1w": 0.0103,
+        "ret_1m": 0.0678
       },
       {
         "symbol": "SOL-USD",
@@ -1767,7 +1767,7 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-28T14:31:36Z",
+      "at": "2026-12-28T15:23:50Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
       "seconds": 0.54
     },
@@ -1821,7 +1821,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-28T15:12:12Z",
+    "at": "2026-12-28T15:25:14Z",
     "jobs": [
       {
         "name": "scout",
@@ -1841,7 +1841,7 @@
       {
         "name": "trade",
         "last_run": "2026-12-28T15:12:12Z",
-        "running": true
+        "running": false
       },
       {
         "name": "chief",
