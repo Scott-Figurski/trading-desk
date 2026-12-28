@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T00:49:14Z",
+  "generated_at": "2026-12-28T00:58:50Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -1690,7 +1690,7 @@
     ]
   },
   "validation": {
-    "at": "2026-12-27T18:57:40Z",
+    "at": "2026-12-28T00:57:44Z",
     "research_run": 10,
     "approved_count": 4,
     "rejected_count": 0,
@@ -1783,9 +1783,9 @@
       "id": "validate",
       "label": "Validator",
       "status": "ok",
-      "at": "2026-12-27T18:57:40Z",
+      "at": "2026-12-28T00:57:44Z",
       "summary": "4 approved, 0 rejected of 4 candidates",
-      "seconds": 0.05
+      "seconds": 0.32
     },
     {
       "id": "portfolio",
@@ -1821,7 +1821,7 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-28T00:49:10Z",
+    "at": "2026-12-28T00:58:44Z",
     "jobs": [
       {
         "name": "scout",
@@ -1835,13 +1835,13 @@
       },
       {
         "name": "validate",
-        "last_run": "2026-12-27T18:57:40Z",
+        "last_run": "2026-12-28T00:57:44Z",
         "running": false
       },
       {
         "name": "trade",
         "last_run": "2026-12-28T00:49:10Z",
-        "running": true
+        "running": false
       },
       {
         "name": "chief",
