@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T06:04:27Z",
+  "generated_at": "2026-12-30T15:06:30Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -31,46 +31,6 @@
     "positions_value": 0.0,
     "positions": [],
     "equity_history": [
-      {
-        "at": "2026-12-25T03:44:16Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T03:59:18Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T04:15:50Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T04:30:55Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T04:45:56Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T05:00:57Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T05:17:26Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T05:32:29Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T05:49:15Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T06:06:24Z",
-        "equity": 100000.0
-      },
       {
         "at": "2026-12-25T06:21:24Z",
         "equity": 100000.0
@@ -1490,62 +1450,102 @@
       {
         "at": "2026-12-30T06:04:23Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T06:19:53Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T07:11:34Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T08:08:11Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T09:08:08Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T10:12:24Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T11:16:04Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T12:17:55Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T13:11:39Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T14:17:18Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T15:06:26Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-30T05:13:27Z",
+    "at": "2026-12-30T14:19:43Z",
     "markets": [
       {
         "symbol": "BTC-USD",
-        "price": 48381.7812,
+        "price": 48970.4805,
         "last_bar": "2026-12-30T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.5877,
-        "vol_percentile": 0.6,
-        "hurst": 0.553,
+        "ann_vol": 0.5106,
+        "vol_percentile": 0.48,
+        "hurst": 0.554,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.48,
-        "rsi_14": 45.1,
-        "ret_1w": -0.0164,
-        "ret_1m": 0.0229
+        "mispricing_z": 1.54,
+        "rsi_14": 47.4,
+        "ret_1w": -0.0178,
+        "ret_1m": -0.0288
       },
       {
         "symbol": "ETH-USD",
-        "price": 1558.8101,
+        "price": 1592.09,
         "last_bar": "2026-12-30T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.5691,
-        "vol_percentile": 0.3,
-        "hurst": 0.579,
+        "ann_vol": 0.5636,
+        "vol_percentile": 0.29,
+        "hurst": 0.58,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.49,
-        "rsi_14": 50.2,
-        "ret_1w": -0.0008,
-        "ret_1m": 0.091
+        "mispricing_z": 1.62,
+        "rsi_14": 53.6,
+        "ret_1w": 0.0027,
+        "ret_1m": 0.0546
       },
       {
         "symbol": "SOL-USD",
-        "price": 59.72,
+        "price": 60.73,
         "last_bar": "2026-12-30T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "low",
-        "ann_vol": 0.5458,
-        "vol_percentile": 0.1,
+        "ann_vol": 0.4584,
+        "vol_percentile": 0.05,
         "hurst": 0.519,
         "character": "mean-reverting (fade extremes)",
-        "mispricing_z": 1.13,
-        "rsi_14": 45.0,
-        "ret_1w": -0.0251,
-        "ret_1m": 0.0012
+        "mispricing_z": 1.23,
+        "rsi_14": 48.1,
+        "ret_1w": -0.0103,
+        "ret_1m": -0.0265
       }
     ],
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-30T06:04:23Z",
+    "at": "2026-12-30T15:06:26Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1578,17 +1578,17 @@
         "signal": 0.0
       },
       {
-        "id": "4181ad20fe3f",
-        "symbol": "ETH-USD",
-        "name": "bb_adx_coil_break",
-        "weight": 0.2485,
-        "signal": 0.0
-      },
-      {
         "id": "5dfdd87e691d",
         "symbol": "BTC-USD",
         "name": "sma20_50_cross_sma200",
         "weight": 0.3,
+        "signal": 0.0
+      },
+      {
+        "id": "4181ad20fe3f",
+        "symbol": "ETH-USD",
+        "name": "bb_adx_coil_break",
+        "weight": 0.249,
         "signal": 0.0
       }
     ],
@@ -1596,7 +1596,7 @@
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2026-12-30T06:04:23Z",
+    "at": "2026-12-30T15:06:26Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1615,11 +1615,11 @@
     }
   },
   "research": {
-    "at": "2026-12-29T04:18:20Z",
-    "run_id": 12,
-    "tested": 327,
-    "winners": 5,
-    "seconds": 2318.66,
+    "at": "2026-12-30T06:20:15Z",
+    "run_id": 13,
+    "tested": 304,
+    "winners": 7,
+    "seconds": 2735.2,
     "candidates_count": 4,
     "candidates_in_universe": 4,
     "candidates": [
@@ -1629,11 +1629,11 @@
         "name": "donchian20_vol_sma200",
         "agent": "evolver",
         "thesis": "A close through the prior 20-day high is where BTC CTA and liquidation stops cluster; requiring 50-day volume above average filters thin wicks from real participation. Long-only above the 200-day MA, a 20-day MA exit, 5% stop and 15-bar ca…",
-        "sharpe_is": 1.412,
-        "sharpe_oos": 0.873,
-        "dsr": 0.818,
+        "sharpe_is": 1.418,
+        "sharpe_oos": 0.853,
+        "dsr": 0.85,
         "trades": 70,
-        "score": 0.878,
+        "score": 0.905,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1647,9 +1647,9 @@
         "thesis": "A 20/50 SMA golden cross above the 200-day MA is the intermediate-trend confirmation CTAs actually fund, slower than a 20-day high so it skips many failed range pokes. The same 20-day MA exit, 5% stop and 25-bar cap harvest the impulse rat…",
         "sharpe_is": 1.154,
         "sharpe_oos": 0.892,
-        "dsr": 0.532,
+        "dsr": 0.586,
         "trades": 20,
-        "score": 0.51,
+        "score": 0.561,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1663,9 +1663,9 @@
         "thesis": "RSI(14) crossing 60 while price holds the 100-day MA is the shift from neutral to trending-up participation. In a momentum-friendly market that state persists for days to weeks; exiting on RSI back below 50 or loss of the 20-day MA cuts th…",
         "sharpe_is": 1.259,
         "sharpe_oos": 0.574,
-        "dsr": 0.544,
+        "dsr": 0.594,
         "trades": 88,
-        "score": 0.448,
+        "score": 0.489,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1679,9 +1679,9 @@
         "thesis": "Bollinger compression plus low ADX identifies a true no-trend coil rather than a quiet trend; a close outside the 20,2 bands is the regime shift into expansion, exited when price gives back a full ATR through the mean.",
         "sharpe_is": 1.139,
         "sharpe_oos": 1.043,
-        "dsr": 0.583,
+        "dsr": 0.453,
         "trades": 43,
-        "score": 0.651,
+        "score": 0.506,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1690,8 +1690,8 @@
     ]
   },
   "validation": {
-    "at": "2026-12-30T03:24:27Z",
-    "research_run": 12,
+    "at": "2026-12-30T13:15:38Z",
+    "research_run": 13,
     "approved_count": 4,
     "rejected_count": 0,
     "approved": [
@@ -1702,10 +1702,10 @@
         "agent": "evolver",
         "thesis": null,
         "sharpe_is": null,
-        "sharpe_oos": 0.993,
+        "sharpe_oos": 1.0,
         "dsr": null,
         "trades": 70,
-        "score": 0.878,
+        "score": 0.905,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1721,7 +1721,7 @@
         "sharpe_oos": 1.056,
         "dsr": null,
         "trades": 20,
-        "score": 0.51,
+        "score": 0.561,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1737,7 +1737,7 @@
         "sharpe_oos": 0.649,
         "dsr": null,
         "trades": 88,
-        "score": 0.448,
+        "score": 0.489,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1753,7 +1753,7 @@
         "sharpe_oos": 1.241,
         "dsr": null,
         "trades": 43,
-        "score": 0.651,
+        "score": 0.506,
         "weight": null,
         "signal": null,
         "failed_checks": [],
@@ -1767,39 +1767,39 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-30T05:13:27Z",
+      "at": "2026-12-30T14:19:43Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 1.08
+      "seconds": 0.63
     },
     {
       "id": "research",
       "label": "Strategy Researcher",
       "status": "ok",
-      "at": "2026-12-29T04:18:20Z",
-      "summary": "327 strategies tested, 5 passed the gate, 4 distinct candidates",
-      "seconds": 2318.75
+      "at": "2026-12-30T06:20:15Z",
+      "summary": "304 strategies tested, 7 passed the gate, 4 distinct candidates",
+      "seconds": 2735.25
     },
     {
       "id": "validate",
       "label": "Validator",
       "status": "ok",
-      "at": "2026-12-30T03:24:27Z",
+      "at": "2026-12-30T13:15:38Z",
       "summary": "4 approved, 0 rejected of 4 candidates",
-      "seconds": 0.25
+      "seconds": 0.1
     },
     {
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-30T06:04:23Z",
+      "at": "2026-12-30T15:06:26Z",
       "summary": "3 independent bets (1 merged), 0 active, gross target 0%",
-      "seconds": 0.06
+      "seconds": 0.09
     },
     {
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-30T06:04:23Z",
+      "at": "2026-12-30T15:06:26Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.03
     },
@@ -1807,7 +1807,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-30T06:04:23Z",
+      "at": "2026-12-30T15:06:26Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.01
     },
@@ -1815,43 +1815,43 @@
       "id": "chief",
       "label": "Chief of Staff",
       "status": "ok",
-      "at": "2026-12-29T21:45:00Z",
+      "at": "2026-12-30T13:11:39Z",
       "summary": "brief written, 0 items need a decision",
-      "seconds": 0.01
+      "seconds": 0.02
     }
   ],
   "supervisor": {
-    "at": "2026-12-30T06:04:23Z",
+    "at": "2026-12-30T15:06:26Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2026-12-30T05:13:26Z",
+        "last_run": "2026-12-30T14:19:43Z",
         "running": false
       },
       {
         "name": "night_shift",
         "last_run": "2026-12-30T02:11:04Z",
-        "running": true
+        "running": false
       },
       {
         "name": "validate",
-        "last_run": "2026-12-30T01:15:16Z",
+        "last_run": "2026-12-30T13:15:38Z",
         "running": false
       },
       {
         "name": "trade",
-        "last_run": "2026-12-30T06:04:23Z",
+        "last_run": "2026-12-30T15:06:26Z",
         "running": true
       },
       {
         "name": "chief",
-        "last_run": "2026-12-29T21:45:00Z",
+        "last_run": "2026-12-30T13:11:39Z",
         "running": false
       }
     ]
   },
   "chief": {
-    "at": "2026-12-29T21:45:00Z",
+    "at": "2026-12-30T13:11:39Z",
     "decisions": []
   },
   "fills": {
@@ -1859,8 +1859,14 @@
     "recent": []
   },
   "events": {
-    "total": 21,
+    "total": 22,
     "recent": [
+      {
+        "at": "2026-12-30T06:20:15Z",
+        "agent": "research",
+        "kind": "hunt_done",
+        "message": "304 tested, 7 passed, 4 sent to Validator"
+      },
       {
         "at": "2026-12-29T04:18:20Z",
         "agent": "research",
