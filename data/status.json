@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T15:06:30Z",
+  "generated_at": "2026-12-30T18:04:17Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -31,26 +31,6 @@
     "positions_value": 0.0,
     "positions": [],
     "equity_history": [
-      {
-        "at": "2026-12-25T06:21:24Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T06:36:26Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T06:51:53Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T07:12:58Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T07:29:17Z",
-        "equity": 100000.0
-      },
       {
         "at": "2026-12-25T07:49:43Z",
         "equity": 100000.0
@@ -1490,62 +1470,82 @@
       {
         "at": "2026-12-30T15:06:26Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T15:21:27Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T15:46:27Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T16:12:20Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T17:14:04Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-30T18:04:13Z",
+        "equity": 100000.0
       }
     ]
   },
   "scout": {
-    "at": "2026-12-30T14:19:43Z",
+    "at": "2026-12-30T17:21:31Z",
     "markets": [
       {
         "symbol": "BTC-USD",
-        "price": 48970.4805,
+        "price": 48577.4492,
         "last_bar": "2026-12-30T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.5106,
-        "vol_percentile": 0.48,
+        "ann_vol": 0.5065,
+        "vol_percentile": 0.47,
         "hurst": 0.554,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.54,
-        "rsi_14": 47.4,
-        "ret_1w": -0.0178,
-        "ret_1m": -0.0288
+        "mispricing_z": 1.48,
+        "rsi_14": 46.1,
+        "ret_1w": -0.0256,
+        "ret_1m": -0.0365
       },
       {
         "symbol": "ETH-USD",
-        "price": 1592.09,
+        "price": 1566.24,
         "last_bar": "2026-12-30T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.5636,
-        "vol_percentile": 0.29,
+        "ann_vol": 0.5501,
+        "vol_percentile": 0.27,
         "hurst": 0.58,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.62,
-        "rsi_14": 53.6,
-        "ret_1w": 0.0027,
-        "ret_1m": 0.0546
+        "mispricing_z": 1.49,
+        "rsi_14": 51.1,
+        "ret_1w": -0.0136,
+        "ret_1m": 0.0375
       },
       {
         "symbol": "SOL-USD",
-        "price": 60.73,
+        "price": 59.34,
         "last_bar": "2026-12-30T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "low",
-        "ann_vol": 0.4584,
-        "vol_percentile": 0.05,
+        "ann_vol": 0.4478,
+        "vol_percentile": 0.04,
         "hurst": 0.519,
         "character": "mean-reverting (fade extremes)",
-        "mispricing_z": 1.23,
-        "rsi_14": 48.1,
-        "ret_1w": -0.0103,
-        "ret_1m": -0.0265
+        "mispricing_z": 1.06,
+        "rsi_14": 44.1,
+        "ret_1w": -0.0329,
+        "ret_1m": -0.0488
       }
     ],
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-30T15:06:26Z",
+    "at": "2026-12-30T18:04:13Z",
     "weights": [
       {
         "symbol": "BTC-USD",
@@ -1596,7 +1596,7 @@
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2026-12-30T15:06:26Z",
+    "at": "2026-12-30T18:04:13Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1767,9 +1767,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-30T14:19:43Z",
+      "at": "2026-12-30T17:21:31Z",
       "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.63
+      "seconds": 0.31
     },
     {
       "id": "research",
@@ -1791,15 +1791,15 @@
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-30T15:06:26Z",
+      "at": "2026-12-30T18:04:13Z",
       "summary": "3 independent bets (1 merged), 0 active, gross target 0%",
-      "seconds": 0.09
+      "seconds": 0.07
     },
     {
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-30T15:06:26Z",
+      "at": "2026-12-30T18:04:13Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
       "seconds": 0.03
     },
@@ -1807,7 +1807,7 @@
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-30T15:06:26Z",
+      "at": "2026-12-30T18:04:13Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
       "seconds": 0.01
     },
@@ -1821,11 +1821,11 @@
     }
   ],
   "supervisor": {
-    "at": "2026-12-30T15:06:26Z",
+    "at": "2026-12-30T18:04:13Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2026-12-30T14:19:43Z",
+        "last_run": "2026-12-30T17:21:30Z",
         "running": false
       },
       {
@@ -1840,7 +1840,7 @@
       },
       {
         "name": "trade",
-        "last_run": "2026-12-30T15:06:26Z",
+        "last_run": "2026-12-30T18:04:13Z",
         "running": true
       },
       {
