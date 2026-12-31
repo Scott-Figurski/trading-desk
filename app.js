@@ -56,12 +56,62 @@
   function setText(id, text) { const el = $(id); if (el) el.textContent = text; }
   function tone(el, v) { el.classList.remove("pos", "neg"); if (isNum(v) && v > 0) el.classList.add("pos"); if (isNum(v) && v < 0) el.classList.add("neg"); }
 
+  // ---------------------------------------------------------------- markets helpers
+  const GROUP_ORDER = ["Indexes", "Rates", "Metals", "Energy", "Grains", "FX", "Crypto", "Other"];
+  const sideOf = (w) => !isNum(w) ? null : (w > 1e-6 ? "long" : w < -1e-6 ? "short" : "flat");
+
+  // Market rows come from snapshot.markets (schema 2). Older snapshots fall back to scout rows.
+  function marketRows(d) {
+    if (Array.isArray(d.markets) && d.markets.length) return d.markets;
+    const weights = {};
+    (((d.portfolio || {}).weights) || []).forEach((w) => { weights[w.symbol] = w; });
+    return (((d.scout || {}).markets) || []).map((m) => {
+      const w = weights[m.symbol] || {};
+      return Object.assign({}, m, {
+        name: m.symbol, group: "Other", regime: m.trend,
+        position_weight: isNum(w.actual) ? w.actual : null, position_side: sideOf(w.actual),
+        target_weight: isNum(w.target) ? w.target : null, target_side: sideOf(w.target),
+      });
+    });
+  }
+  const marketIndex = (d) => { const ix = {}; marketRows(d).forEach((m) => { ix[m.symbol] = m; }); return ix; };
+
+  function sidePill(side, weight) {
+    const sd = side || sideOf(weight);
+    if (!sd) return `<span class="side-pill flat">—</span>`;
+    const label = sd.charAt(0).toUpperCase() + sd.slice(1);
+    const w = isNum(weight) ? ` <span class="w">${fmtPct(weight, 1, true)}</span>` : "";
+    return `<span class="side-pill ${esc(sd)}">${label}${w}</span>`;
+  }
+
+  function directionPill(dir) {
+    const map = { "long-only": ["Long-only", "long"], "short-only": ["Short-only", "short"], both: ["Both", "both"] };
+    const m = map[dir];
+    if (!m) return `<span class="dir-pill unknown" title="Direction unknown">—</span>`;
+    return `<span class="dir-pill ${m[1]}">${m[0]}</span>`;
+  }
+
+  function marketLabel(sym, ix) {
+    const m = ix[sym];
+    if (m && m.name && m.name !== sym) return `<span class="mk-name">${esc(m.name)}</span><span class="mk-sym">${esc(sym)}</span>`;
+    return `<span class="mk-sym solo">${esc(sym)}</span>`;
+  }
+
   // ---------------------------------------------------------------- header
   function renderHeader(d) {
     const desk = d.desk || {};
     setText("desk-title", desk.name || "Grok Bot Trader");
     setText("desk-model", desk.model || "—");
-    $("desk-universe").innerHTML = (desk.universe || []).map((s) => `<span class="chip">${esc(s)}</span>`).join("") || "—";
+    const universe = desk.universe || [];
+    const count = isNum(desk.market_count) ? desk.market_count : universe.length;
+    setText("desk-universe", count ? `${count} market${count === 1 ? "" : "s"}` : "—");
+    const groups = Array.isArray(desk.groups) && desk.groups.length
+      ? desk.groups
+      : GROUP_ORDER.map((g) => ({ name: g, count: marketRows(d).filter((m) => m.group === g && m.in_universe !== false).length })).filter((g) => g.count);
+    const chips = groups.map((g) => `<span class="chip" title="${esc((g.symbols || []).join(", "))}">${esc(g.name)} ${fmtInt(g.count)}</span>`);
+    if (desk.allow_short === true) chips.push(`<span class="chip chip-short">Long &amp; short</span>`);
+    else if (desk.allow_short === false) chips.push(`<span class="chip">Long-only</span>`);
+    $("desk-groups").innerHTML = chips.join("");
     const run = $("desk-running");
     run.classList.remove("ok", "bad");
     if (desk.killed) { run.textContent = "Kill switch on"; run.classList.add("bad"); }
@@ -102,7 +152,14 @@
     setText("kpi-dd-sub", "peak " + fmtUSD(a.peak_equity, 0) + (isNum(lim) ? " · limit " + fmtPct(lim, 0) : ""));
 
     setText("kpi-pos", fmtInt(a.open_positions));
-    setText("kpi-pos-sub", "open exposure " + fmtPct(a.gross_exposure, 1) + " (" + fmtUSD(a.positions_value, 0) + ")");
+    const krows = marketRows(d);
+    const longs = isNum(a.long_positions) ? a.long_positions : krows.filter((m) => m.position_side === "long").length;
+    const shorts = isNum(a.short_positions) ? a.short_positions : krows.filter((m) => m.position_side === "short").length;
+    let gross = a.gross_exposure, net = a.net_exposure;
+    const kws = krows.map((m) => m.position_weight).filter(isNum);
+    if (!isNum(net) && kws.length) net = kws.reduce((x, y) => x + y, 0);
+    if (!isNum(gross) && kws.length) gross = kws.reduce((x, y) => x + Math.abs(y), 0);
+    setText("kpi-pos-sub", `${fmtInt(longs)} long · ${fmtInt(shorts)} short · gross ${fmtPct(gross, 1)} · net ${fmtPct(net, 1, true)}`);
     drawSpark(a.equity_history || []);
   }
 
@@ -131,30 +188,39 @@
   }
   function renderScout(d) {
     const s = d.scout || {};
-    const ms = s.markets || [];
-    setText("scout-meta", s.at ? "Scout " + fmtMTshort(s.at) : "No scout data");
-    const box = $("markets");
-    if (!ms.length) { box.innerHTML = `<div class="empty"><strong>No market data yet</strong>The scout has not published regimes.</div>`; }
-    else box.innerHTML = ms.map((m) => {
-      const vol = (m.vol_regime || "").toLowerCase();
-      const stat = (l, v, cls) => `<div><span>${l}</span><span class="${cls || ""}">${v}</span></div>`;
+    const ms = marketRows(d);
+    setText("scout-meta", s.at ? `${ms.length} markets · Scout ${fmtMTshort(s.at)}` : "No scout data");
+    const tb = $("markets").querySelector("tbody");
+    if (!ms.length) {
+      tb.innerHTML = `<tr><td colspan="7" class="empty"><strong>No market data yet</strong>The scout has not published regimes.</td></tr>`;
+    } else {
+      const groups = GROUP_ORDER.concat([...new Set(ms.map((m) => m.group || "Other"))].filter((g) => !GROUP_ORDER.includes(g)));
       const rc = (v) => isNum(v) ? (v > 0 ? "pos" : v < 0 ? "neg" : "") : "";
-      return `<article class="market">
-        <div class="market-top"><span class="market-sym">${esc(m.symbol)}</span><span class="panel-meta">${m.last_bar ? "bar " + fmtMTshort(m.last_bar) : ""}</span></div>
-        <div class="market-price">${fmtPrice(m.price)}</div>
-        <div class="tags"><span class="tag ${trendClass(m.trend)}">${esc(m.trend || "unknown")}</span><span class="tag ${vol === "high" ? "vol-high" : ""}">${esc(m.vol_regime || "—")} vol</span></div>
-        <div class="mstats">
-          ${stat("1W return", fmtPct(m.ret_1w, 1, true), rc(m.ret_1w))}
-          ${stat("1M return", fmtPct(m.ret_1m, 1, true), rc(m.ret_1m))}
-          ${stat("RSI 14", fmtNum(m.rsi_14, 1))}
-          ${stat("Ann. vol", fmtPct(m.ann_vol, 0))}
-          ${stat("Vol pctile", fmtPct(m.vol_percentile, 0))}
-          ${stat("Hurst", fmtNum(m.hurst, 2))}
-          ${stat("Mispricing z", fmtNum(m.mispricing_z, 2))}
-        </div>
-        ${m.character ? `<div class="character">${esc(m.character)}</div>` : ""}
-      </article>`;
-    }).join("");
+      let html = "";
+      groups.forEach((g) => {
+        const rows = ms.filter((m) => (m.group || "Other") === g);
+        if (!rows.length) return;
+        html += `<tr class="grp"><th colspan="7" scope="rowgroup"><span>${esc(g)}</span><span class="grp-count">${rows.length}</span></th></tr>`;
+        rows.forEach((m) => {
+          const vol = (m.vol_regime || "").toLowerCase();
+          const regime = m.has_scout === false
+            ? `<span class="muted">no scout data</span>`
+            : `<div class="tags"><span class="tag ${trendClass(m.regime || m.trend)}">${esc(m.regime || m.trend || "unknown")}</span>${m.vol_regime ? `<span class="tag ${vol === "high" ? "vol-high" : ""}">${esc(m.vol_regime)} vol</span>` : ""}</div>`;
+          const detail = [isNum(m.ret_1w) ? `1W ${fmtPct(m.ret_1w, 1, true)}` : null, isNum(m.ann_vol) ? `vol ${fmtPct(m.ann_vol, 0)}` : null].filter(Boolean).join(" · ");
+          const tip = [m.character, isNum(m.hurst) ? `Hurst ${fmtNum(m.hurst, 2)}` : null, isNum(m.mispricing_z) ? `mispricing z ${fmtNum(m.mispricing_z, 2)}` : null].filter(Boolean).join(" · ");
+          html += `<tr${m.in_universe === false ? ` class="outside"` : ""} title="${esc(tip)}">
+            <td class="mk"><span class="mk-name">${esc(m.name || m.symbol)}</span><span class="mk-sym">${esc(m.symbol)}</span>${m.in_universe === false ? `<span class="mk-sym">outside universe</span>` : ""}</td>
+            <td class="num">${fmtPrice(m.price)}${detail ? `<span class="sub">${esc(detail)}</span>` : ""}</td>
+            <td>${regime}</td>
+            <td class="num">${fmtNum(m.rsi_14, 1)}</td>
+            <td class="num ${rc(m.ret_1m)}">${fmtPct(m.ret_1m, 1, true)}</td>
+            <td>${sidePill(m.position_side, m.position_weight)}</td>
+            <td>${sidePill(m.target_side, m.target_weight)}</td>
+          </tr>`;
+        });
+      });
+      tb.innerHTML = html;
+    }
     const ch = s.changes || [];
     $("scout-changes").textContent = ch.length
       ? "Regime changes: " + ch.map((c) => (c.symbol ? c.symbol + " — " : "") + (c.message || "")).join(" · ")
@@ -169,19 +235,42 @@
     gate.className = "pill " + ({ clear: "ok", throttled: "warn", flagged: "warn", killed: "bad" }[g] || "");
     gate.textContent = "Risk gate: " + g;
 
-    const ws = p.weights || [];
-    const maxAbs = Math.max(0.35, ...ws.map((w) => Math.max(Math.abs(w.target || 0), Math.abs(w.actual || 0))));
+    // Every configured market, in asset-class order; flat markets stay visible but compact.
+    const ix = marketIndex(d);
+    const universe = (d.desk || {}).universe || [];
+    let ws = (p.weights || []).slice();
+    const have = new Set(ws.map((w) => w.symbol));
+    universe.forEach((sym) => { if (!have.has(sym)) ws.push({ symbol: sym, target: null, actual: null }); });
+    const rank = (w) => { const m = ix[w.symbol]; const g = m ? GROUP_ORDER.indexOf(m.group) : -1; return g < 0 ? GROUP_ORDER.length : g; };
+    ws = ws.map((w, i) => [w, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
+    const maxAbs = Math.max(0.1, ...ws.map((w) => Math.max(Math.abs(w.target || 0), Math.abs(w.actual || 0))));
     const box = $("weights");
     if (!ws.length) box.innerHTML = `<div class="empty"><strong>No weights yet</strong></div>`;
     else box.innerHTML = ws.map((w) => {
       const t = isNum(w.target) ? w.target : 0, a = isNum(w.actual) ? w.actual : 0;
-      const width = (v) => Math.min(100, Math.abs(v) / maxAbs * 100).toFixed(1) + "%";
-      return `<div class="w-row">
-        <div class="w-head"><span class="sym">${esc(w.symbol)}</span><span class="vals">target ${fmtPct(t, 1)} · actual ${fmtPct(a, 1)}</span></div>
-        <div class="bar t ${t === 0 ? "zero" : ""}"><i style="width:${width(t)}"></i></div>
-        <div class="bar a ${a === 0 ? "zero" : ""}"><i style="width:${width(a)}"></i></div>
+      const flat = Math.abs(t) <= 1e-6 && Math.abs(a) <= 1e-6;
+      // Centered zero axis: longs extend right, shorts extend left; each half is 50% of the track.
+      const bar = (v, cls) => {
+        const half = Math.min(50, Math.abs(v) / maxAbs * 50);
+        const style = v < 0 ? `right:50%;width:${half.toFixed(2)}%` : `left:50%;width:${half.toFixed(2)}%`;
+        return `<div class="bar ${cls} ${Math.abs(v) <= 1e-6 ? "zero" : v < 0 ? "short" : "long"}"><i style="${style}"></i></div>`;
+      };
+      const m = ix[w.symbol];
+      const label = m && m.name && m.name !== w.symbol ? `<span class="sym">${esc(m.name)}</span> <span class="w-tick">${esc(w.symbol)}</span>` : `<span class="sym">${esc(w.symbol)}</span>`;
+      return `<div class="w-row ${flat ? "flat" : ""}">
+        <div class="w-head"><span>${label}</span><span class="vals">target ${fmtPct(t, 1, true)} · actual ${fmtPct(a, 1, true)}</span></div>
+        ${bar(t, "t")}
+        ${bar(a, "a")}
       </div>`;
     }).join("");
+
+    const ps = p.strategies || [];
+    const sl = $("port-strategies");
+    if (sl) {
+      sl.innerHTML = ps.length
+        ? `<h3>Portfolio strategies</h3>` + ps.map((x) => `<div class="strat"><span class="nm">${esc(x.name || x.id)}</span>${directionPill(x.direction)}<span class="meta"><span>${esc(((marketIndex(d)[x.symbol] || {}).name && marketIndex(d)[x.symbol].name !== x.symbol) ? marketIndex(d)[x.symbol].name + " (" + x.symbol + ")" : x.symbol)}</span><span>weight ${fmtPct(x.weight, 1)}</span><span>signal ${sidePill({ 1: "long", 0: "flat", "-1": "short" }[String(x.signal)] || x.signal_side, null)}</span></span></div>`).join("")
+        : "";
+    }
 
     const L = r.limits || {};
     const rows = [
@@ -189,6 +278,8 @@
       ["Kill switch", r.killed == null ? "—" : (r.killed ? "ON" : "Off")],
       ["Active flags", (r.flags || []).length ? esc((r.flags || []).join("; ")) : "None"],
       ["Gross exposure / max", fmtPct((d.account || {}).gross_exposure, 1) + " / " + fmtPct(L.max_gross, 0)],
+      ["Net exposure", fmtPct((d.account || {}).net_exposure, 1, true)],
+      ["Shorting", (d.desk || {}).allow_short === true ? "Enabled" : (d.desk || {}).allow_short === false ? "Disabled" : "—"],
       ["Drawdown / max", fmtPct(r.drawdown, 1) + " / " + fmtPct(L.max_drawdown, 0)],
       ["Daily loss halt", fmtPct(L.daily_loss_halt, 1)],
       ["Max weight per symbol", fmtPct(L.max_symbol_weight, 0)],
@@ -229,10 +320,11 @@
     (v.rejected || []).forEach((c) => { if (!cands.some((x) => x.id === c.id)) rows.push([c, ["Rejected", "bad"]]); });
 
     const tb = $("candidates").querySelector("tbody");
-    if (!rows.length) { tb.innerHTML = `<tr><td colspan="8" class="empty"><strong>No candidates yet</strong>Research candidates will appear here after the next hunt.</td></tr>`; return; }
+    if (!rows.length) { tb.innerHTML = `<tr><td colspan="9" class="empty"><strong>No candidates yet</strong>Research candidates will appear here after the next hunt.</td></tr>`; return; }
     tb.innerHTML = rows.map(([c, [label, cls]]) => `<tr>
-      <td class="mono">${esc(c.symbol)}${c.symbol && !universe.includes(c.symbol) ? `<span class="sub">outside universe</span>` : ""}</td>
+      <td class="mk">${marketLabel(c.symbol, marketIndex(d))}${c.symbol && !universe.includes(c.symbol) ? `<span class="sub">outside universe</span>` : ""}</td>
       <td><span class="name">${esc(c.name)}</span>${c.thesis ? `<span class="sub">${esc(c.thesis)}</span>` : ""}${c.reason ? `<span class="sub">${esc(c.reason)}</span>` : ""}${(c.failed_checks || []).length ? `<span class="sub">Failed: ${esc(c.failed_checks.join(", "))}</span>` : ""}</td>
+      <td>${directionPill(c.direction)}</td>
       <td>${esc(c.agent || "—")}</td>
       <td class="num">${fmtNum(c.sharpe_is, 2)}</td>
       <td class="num">${fmtNum(c.sharpe_oos, 2)}</td>
@@ -280,8 +372,8 @@
     if (!rows.length) { tb.innerHTML = `<tr><td colspan="8" class="empty"><strong>No fills yet</strong>Paper fills will be listed here once the desk trades.</td></tr>`; return; }
     tb.innerHTML = rows.map((r) => `<tr>
       <td>${fmtMTshort(r.time)}</td>
-      <td class="mono">${esc(r.symbol)}</td>
-      <td class="${(r.side || "").toLowerCase() === "buy" ? "side-buy" : "side-sell"}">${esc(r.side)}</td>
+      <td class="mk">${marketLabel(r.symbol, marketIndex(d))}</td>
+      <td class="${["buy", "cover"].includes((r.action || r.side || "").toLowerCase()) ? "side-buy" : "side-sell"}">${esc(r.action || r.side)}</td>
       <td class="num">${fmtNum(r.qty, 4)}</td>
       <td class="num">${fmtPrice(r.price)}</td>
       <td class="num">${fmtUSD(r.notional)}</td>

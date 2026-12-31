@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Paper-trading monitoring dashboard for the Grok Bot Trader crypto desk.">
+  <meta name="description" content="Paper-trading monitoring dashboard for the Grok Bot Trader multi-asset paper-trading desk.">
   <title>Grok Bot Trader · Paper Trading Desk</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' stroke='%2338bdf8' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -25,7 +25,7 @@
           <div class="meta-row">
             <span>Model <strong id="desk-model">grok-4.7</strong></span>
             <span class="sep">·</span>
-            <span>Universe <span id="desk-universe" class="chips"></span></span>
+            <span>Universe <strong id="desk-universe">—</strong><span id="desk-groups" class="chips"></span></span>
           </div>
         </div>
       </div>
@@ -64,7 +64,7 @@
         <div class="kpi-sub" id="kpi-dd-sub">—</div>
       </article>
       <article class="kpi">
-        <div class="kpi-label">Active Positions</div>
+        <div class="kpi-label">Positions &amp; Exposure</div>
         <div class="kpi-value" id="kpi-pos">—</div>
         <div class="kpi-sub" id="kpi-pos-sub">—</div>
       </article>
@@ -77,7 +77,7 @@
           <h2 id="h-scout">Market Regimes &amp; Scout</h2>
           <span class="panel-meta" id="scout-meta"></span>
         </div>
-        <div class="markets" id="markets"></div>
+        <div class="table-wrap markets-wrap"><table class="tbl markets-tbl" id="markets"><thead><tr><th>Market</th><th class="num">Price</th><th>Regime</th><th class="num">RSI 14</th><th class="num">1M</th><th>Position</th><th>Target</th></tr></thead><tbody></tbody></table></div>
         <div class="sub-note" id="scout-changes"></div>
       </section>
 
@@ -87,8 +87,9 @@
           <h2 id="h-port">Portfolio Weights &amp; Risk</h2>
           <span class="pill" id="risk-gate">—</span>
         </div>
-        <div class="legend"><span><i class="sw sw-target"></i>Target</span><span><i class="sw sw-actual"></i>Actual</span></div>
+        <div class="legend"><span><i class="sw sw-target"></i>Target</span><span><i class="sw sw-actual"></i>Actual</span><span class="legend-note">left of center = short</span></div>
         <div id="weights" class="weights"></div>
+        <div class="strat-list" id="port-strategies"></div>
         <dl class="kv" id="risk-kv"></dl>
       </section>
 
@@ -102,7 +103,7 @@
         <div class="sub-note" id="research-note"></div>
         <div class="table-wrap">
           <table class="tbl" id="candidates">
-            <thead><tr><th>Symbol</th><th>Strategy</th><th>Agent</th><th class="num">Sharpe IS</th><th class="num">Sharpe OOS</th><th class="num">DSR</th><th class="num">Trades</th><th>Stage</th></tr></thead>
+            <thead><tr><th>Symbol</th><th>Strategy</th><th>Direction</th><th>Agent</th><th class="num">Sharpe IS</th><th class="num">Sharpe OOS</th><th class="num">DSR</th><th class="num">Trades</th><th>Stage</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>

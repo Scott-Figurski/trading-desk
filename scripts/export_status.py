@@ -42,6 +42,47 @@ STATE_FILES = [
     "risk", "execution", "heartbeats", "supervisor", "chief",
 ]
 AGENT_ORDER = ["scout", "research", "validate", "portfolio", "risk", "execute", "chief"]
+# Friendly names and asset-class groups for known instruments. desk.yaml may
+# override these per symbol (see read_desk_config); unknown symbols fall back to
+# the raw ticker and the "Other" group.
+GROUP_ORDER = ["Indexes", "Rates", "Metals", "Energy", "Grains", "FX", "Crypto", "Other"]
+SYMBOL_INFO = {
+    "ES=F": ("S&P 500", "Indexes"),
+    "NQ=F": ("Nasdaq 100", "Indexes"),
+    "YM=F": ("Dow Jones", "Indexes"),
+    "RTY=F": ("Russell 2000", "Indexes"),
+    "ZN=F": ("10Y Treasury", "Rates"),
+    "ZB=F": ("30Y Treasury", "Rates"),
+    "ZF=F": ("5Y Treasury", "Rates"),
+    "ZT=F": ("2Y Treasury", "Rates"),
+    "GC=F": ("Gold", "Metals"),
+    "SI=F": ("Silver", "Metals"),
+    "HG=F": ("Copper", "Metals"),
+    "PL=F": ("Platinum", "Metals"),
+    "CL=F": ("Crude Oil", "Energy"),
+    "NG=F": ("Natural Gas", "Energy"),
+    "RB=F": ("Gasoline", "Energy"),
+    "HO=F": ("Heating Oil", "Energy"),
+    "ZC=F": ("Corn", "Grains"),
+    "ZS=F": ("Soybeans", "Grains"),
+    "ZW=F": ("Wheat", "Grains"),
+    "6E=F": ("Euro", "FX"),
+    "6J=F": ("Japanese Yen", "FX"),
+    "6B=F": ("British Pound", "FX"),
+    "BTC-USD": ("Bitcoin", "Crypto"),
+    "ETH-USD": ("Ether", "Crypto"),
+    "SOL-USD": ("Solana", "Crypto"),
+}
+_GROUP_ALIASES = {
+    "index": "Indexes", "indexes": "Indexes", "indices": "Indexes", "equity": "Indexes",
+    "equities": "Indexes", "equity index": "Indexes", "equity indexes": "Indexes",
+    "rate": "Rates", "rates": "Rates", "bonds": "Rates", "treasuries": "Rates", "treasury": "Rates",
+    "metal": "Metals", "metals": "Metals", "energy": "Energy", "grain": "Grains", "grains": "Grains",
+    "agriculture": "Grains", "ags": "Grains", "fx": "FX", "currency": "FX", "currencies": "FX",
+    "forex": "FX", "crypto": "Crypto", "cryptocurrency": "Crypto", "other": "Other",
+}
+FLAT_EPS = 1e-6
+
 AGENT_LABELS = {
     "scout": "Market Scout", "research": "Strategy Researcher", "validate": "Validator",
     "portfolio": "Portfolio Manager", "risk": "Risk Officer", "execute": "Execution Trader",
@@ -122,6 +163,56 @@ def symbol(value):
     return s
 
 
+def normalize_group(value):
+    if not isinstance(value, str):
+        return None
+    return _GROUP_ALIASES.get(value.strip().lower())
+
+
+def side_of(weight):
+    """long / short / flat from the sign of a weight or quantity."""
+    w = num(weight)
+    if w is None:
+        return None
+    if w > FLAT_EPS:
+        return "long"
+    if w < -FLAT_EPS:
+        return "short"
+    return "flat"
+
+
+def rule_present(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def strategy_direction(item, specs_by_id):
+    """long-only / short-only / both from which entry (or exit) rules exist."""
+    item = as_dict(item)
+    spec = item.get("spec") if isinstance(item.get("spec"), dict) else None
+    if spec is None:
+        spec = specs_by_id.get(clean_text(item.get("id"), 16))
+    if not isinstance(spec, dict):
+        explicit = item.get("direction")
+        if isinstance(explicit, str):
+            e = explicit.strip().lower().replace("_", "-").replace("/", "-")
+            if e in ("long", "long-only", "long only"):
+                return "long-only"
+            if e in ("short", "short-only", "short only"):
+                return "short-only"
+            if e in ("both", "long-short", "long-and-short"):
+                return "both"
+        return None
+    has_long = rule_present(spec.get("entry_long")) or rule_present(spec.get("exit_long"))
+    has_short = rule_present(spec.get("entry_short")) or rule_present(spec.get("exit_short"))
+    if has_long and has_short:
+        return "both"
+    if has_short:
+        return "short-only"
+    if has_long:
+        return "long-only"
+    return None
+
+
 def as_dict(value):
     return value if isinstance(value, dict) else {}
 
@@ -155,12 +246,29 @@ def read_json(path: Path, notes: list, label: str):
 
 def read_journal(path: Path, notes: list, limit: int):
     rows = []
+    held = {}  # running signed quantity per symbol, to tell shorts/covers from buys/sells
     try:
         with open(path, newline="", encoding="utf-8") as fh:
             for row in csv.DictReader(fh):
                 if not isinstance(row, dict):
                     continue
+                sym_ = symbol(row.get("symbol"))
+                side_ = (clean_text(row.get("side"), 8) or "").lower() or None
+                qty_ = num(row.get("qty"), 6)
+                action = side_
+                if side_ in ("short", "cover", "sell_short", "buy_to_cover"):
+                    action = {"sell_short": "short", "buy_to_cover": "cover"}.get(side_, side_)
+                elif side_ in ("buy", "sell") and qty_ is not None and sym_:
+                    before = held.get(sym_, 0.0)
+                    if side_ == "sell":
+                        # Selling from flat or from an existing short opens/adds a short.
+                        action = "short" if before <= FLAT_EPS else "sell"
+                    else:
+                        # Buying while short covers (part of) the short.
+                        action = "cover" if before < -FLAT_EPS else "buy"
+                    held[sym_] = before + (abs(qty_) if side_ == "buy" else -abs(qty_))
                 rows.append({
+                    "action": action,
                     "time": iso_time(row.get("time")),
                     "symbol": symbol(row.get("symbol")),
                     "side": clean_text(row.get("side"), 8),
@@ -213,7 +321,7 @@ def read_events(path: Path, notes: list, limit: int):
 def read_desk_config(project: Path):
     """Pull only non-sensitive desk settings (model, universe, limits) from desk.yaml."""
     cfg = {"model": None, "provider": None, "universe": [], "broker": None,
-           "starting_cash": None, "limits": {}}
+           "starting_cash": None, "limits": {}, "symbol_meta": {}, "allow_short": None}
     try:
         text = (project / "desk.yaml").read_text(encoding="utf-8")
     except OSError:
@@ -239,6 +347,8 @@ def read_desk_config(project: Path):
                 val = m.group(2).split("#")[0].strip().strip("'\"")
                 if val.startswith("[") and val.endswith("]"):
                     val = [v.strip().strip("'\"") for v in val[1:-1].split(",") if v.strip()]
+                if m.group(1) == "symbols" and val == "":
+                    val = []  # block list follows on the next lines
                 data[section][m.group(1)] = val
             elif section and line.strip().startswith("- "):
                 cur = data[section].setdefault("symbols", [])
@@ -249,7 +359,47 @@ def read_desk_config(project: Path):
     execution = as_dict(data.get("execution"))
     cfg["model"] = clean_text(research.get("model"), 40)
     cfg["provider"] = clean_text(research.get("provider"), 20)
-    cfg["universe"] = [s for s in (symbol(x) for x in as_list(markets.get("symbols"))) if s]
+    universe, meta = [], {}
+    for x in as_list(markets.get("symbols")):
+        if isinstance(x, dict):
+            s = symbol(x.get("symbol") or x.get("ticker"))
+            if not s:
+                continue
+            m = {}
+            nm = clean_text(x.get("name") or x.get("label"), 40)
+            grp = normalize_group(x.get("asset_class") or x.get("group") or x.get("class"))
+            if nm:
+                m["name"] = nm
+            if grp:
+                m["group"] = grp
+            meta[s] = m
+        else:
+            s = symbol(x)
+            if not s:
+                continue
+        if s not in universe:
+            universe.append(s)
+    # Optional per-symbol metadata maps, if a future desk.yaml adds them.
+    for key in ("names", "asset_classes", "groups"):
+        for src_map in (markets.get(key), data.get(key)):
+            for k, v in as_dict(src_map).items():
+                s = symbol(k)
+                if not s:
+                    continue
+                if key == "names":
+                    nm = clean_text(v, 40)
+                    if nm:
+                        meta.setdefault(s, {})["name"] = nm
+                else:
+                    grp = normalize_group(v)
+                    if grp:
+                        meta.setdefault(s, {})["group"] = grp
+    cfg["universe"] = universe
+    cfg["symbol_meta"] = meta
+    allow_short = as_dict(data.get("portfolio")).get("allow_short")
+    if isinstance(allow_short, str):  # fallback YAML parser keeps scalars as strings
+        allow_short = {"true": True, "false": False}.get(allow_short.strip().lower())
+    cfg["allow_short"] = boolean(allow_short)
     cfg["broker"] = clean_text(execution.get("broker"), 20)
     cfg["starting_cash"] = num(execution.get("starting_cash"), 2)
     limits = {}
@@ -358,6 +508,7 @@ def build(desk: Path, project: Path, use_cli: bool, fills_limit: int, events_lim
 
     positions = []
     pos_value = 0.0
+    net_value = 0.0
     for sym, p in as_dict(account.get("positions")).items():
         s = symbol(sym)
         if s is None:
@@ -367,9 +518,11 @@ def build(desk: Path, project: Path, use_cli: bool, fills_limit: int, events_lim
         mv = qty * last if qty is not None and last is not None else None
         if mv is not None:
             pos_value += abs(mv)
+            net_value += mv
         upnl = (last - avg) * qty if None not in (qty, last, avg) else None
         positions.append({"symbol": s, "qty": qty, "avg_price": avg, "last": last,
-                          "market_value": num(mv, 2), "unrealized_pnl": num(upnl, 2)})
+                          "market_value": num(mv, 2), "unrealized_pnl": num(upnl, 2),
+                          "side": side_of(qty if qty is not None else mv)})
     if equity is None and cash is not None:
         equity = round(cash + sum((p["market_value"] or 0) for p in positions), 2)
     for p in positions:
@@ -397,6 +550,7 @@ def build(desk: Path, project: Path, use_cli: bool, fills_limit: int, events_lim
     pnl = round(equity - starting, 2) if equity is not None and starting is not None else None
     pnl_pct = round(pnl / starting, 6) if pnl is not None and starting else None
     gross = round(pos_value / equity, 4) if equity else (0.0 if not positions else None)
+    net = round(net_value / equity, 4) if equity else (0.0 if not positions else None)
 
     # ---- scout / regimes -------------------------------------------------- #
     scout = st["scout"]
@@ -427,6 +581,15 @@ def build(desk: Path, project: Path, use_cli: bool, fills_limit: int, events_lim
             changes.append({"symbol": None, "message": clean_text(c, 160)})
 
     # ---- portfolio & risk ------------------------------------------------- #
+    research, validated = st["research"], st["validated"]
+    specs_by_id = {}
+    for src_rows in (research.get("candidates"), validated.get("approved"), validated.get("rejected")):
+        for c in as_list(src_rows):
+            c = as_dict(c)
+            cid = clean_text(c.get("id"), 16)
+            if cid and isinstance(c.get("spec"), dict) and cid not in specs_by_id:
+                specs_by_id[cid] = c["spec"]
+
     portfolio = st["portfolio"]
     targets = weight_map(portfolio.get("targets"))
     current = weight_map(risk.get("current"))
@@ -445,9 +608,13 @@ def build(desk: Path, project: Path, use_cli: bool, fills_limit: int, events_lim
             "approved": approved.get(s),
             "actual": actual if actual is not None else 0.0,
         })
-    strategies = [{k: v for k, v in strategy_summary(x).items()
-                   if k in ("id", "symbol", "name", "weight", "signal")}
-                  for x in as_list(portfolio.get("strategies"))]
+    strategies = []
+    for x in as_list(portfolio.get("strategies")):
+        s = {k: v for k, v in strategy_summary(x).items()
+             if k in ("id", "symbol", "name", "weight", "signal")}
+        s["direction"] = strategy_direction(x, specs_by_id)
+        s["signal_side"] = {-1: "short", 0: "flat", 1: "long"}.get(integer(as_dict(x).get("signal")))
+        strategies.append(s)
 
     def flag_text(f):
         if isinstance(f, dict):
@@ -471,13 +638,104 @@ def build(desk: Path, project: Path, use_cli: bool, fills_limit: int, events_lim
         gate = "unknown"
 
     # ---- research & validation ------------------------------------------- #
-    research, validated = st["research"], st["validated"]
-    candidates = [strategy_summary(c) for c in as_list(research.get("candidates"))]
-    approved_list = [strategy_summary(c) for c in as_list(validated.get("approved"))]
-    rejected_list = [strategy_summary(c) for c in as_list(validated.get("rejected"))]
+    def with_direction(rows):
+        out = []
+        for x in as_list(rows):
+            s = strategy_summary(x)
+            s["direction"] = strategy_direction(x, specs_by_id)
+            out.append(s)
+        return out
+
+    candidates = with_direction(research.get("candidates"))
+    approved_list = with_direction(validated.get("approved"))
+    rejected_list = with_direction(validated.get("rejected"))
 
     def in_universe(rows):
         return sum(1 for r in rows if r["symbol"] in universe)
+
+    # ---- markets: universe joined with scout, positions and targets -------- #
+    meta = cfg.get("symbol_meta") or {}
+
+    def market_info(sym_):
+        base_name, base_group = SYMBOL_INFO.get(sym_, (None, None))
+        m = meta.get(sym_, {})
+        return m.get("name") or base_name or sym_, m.get("group") or base_group or "Other"
+
+    scout_by_sym = {m["symbol"]: m for m in markets if m.get("symbol")}
+    pos_by_sym = {p["symbol"]: p for p in positions}
+    market_syms = list(dict.fromkeys(
+        universe + [m["symbol"] for m in markets if m.get("symbol") and m["symbol"] in universe]
+    )) if universe else list(dict.fromkeys(m["symbol"] for m in markets if m.get("symbol")))
+    # Keep positions on symbols that dropped out of the universe visible.
+    for s_ in [p["symbol"] for p in positions] + list(current) + list(targets):
+        if s_ not in market_syms and (abs(current.get(s_, 0.0) or 0.0) > FLAT_EPS
+                                     or abs(targets.get(s_, 0.0) or 0.0) > FLAT_EPS
+                                     or s_ in pos_by_sym):
+            market_syms.append(s_)
+
+    market_rows = []
+    for s_ in market_syms:
+        sc = scout_by_sym.get(s_, {})
+        name_, group_ = market_info(s_)
+        pos_ = pos_by_sym.get(s_)
+        if s_ in current:
+            pos_w = current[s_]
+        elif pos_ is not None and pos_.get("weight") is not None:
+            pos_w = pos_["weight"]
+        elif pos_ is None and account:
+            pos_w = 0.0
+        else:
+            pos_w = None
+        pos_side = side_of(pos_["qty"]) if pos_ is not None and pos_.get("qty") is not None else side_of(pos_w)
+        if pos_w is None and pos_side is None and (account or risk):
+            pos_w, pos_side = 0.0, "flat"
+        if s_ in targets:
+            tgt_w = targets[s_]
+        elif portfolio:
+            tgt_w = 0.0
+        elif s_ in requested:
+            tgt_w = requested[s_]
+        else:
+            tgt_w = None
+        row = {
+            "symbol": s_,
+            "name": name_,
+            "group": group_,
+            "in_universe": s_ in universe,
+            "has_scout": bool(sc),
+        }
+        for k in ("price", "last_bar", "trend", "vol_regime", "ann_vol", "vol_percentile", "hurst",
+                  "character", "mispricing_z", "rsi_14", "ret_1w", "ret_1m"):
+            row[k] = sc.get(k)
+        row["regime"] = sc.get("trend")
+        row["position_weight"] = num(pos_w, 4)
+        row["position_side"] = pos_side
+        row["position_qty"] = pos_["qty"] if pos_ is not None else (0.0 if pos_side == "flat" else None)
+        row["target_weight"] = num(tgt_w, 4)
+        row["target_side"] = side_of(tgt_w)
+        market_rows.append(row)
+    group_rank = {g: i for i, g in enumerate(GROUP_ORDER)}
+    market_rows.sort(key=lambda r: (group_rank.get(r["group"], len(GROUP_ORDER)), market_syms.index(r["symbol"])))
+    groups = []
+    for g in GROUP_ORDER:
+        members = [r["symbol"] for r in market_rows if r["group"] == g]
+        if members:
+            groups.append({"name": g, "count": len(members), "symbols": members})
+
+    # Label weights with names/groups too, and keep them in market order.
+    order_index = {r["symbol"]: i for i, r in enumerate(market_rows)}
+    for w in weights:
+        w["name"], w["group"] = market_info(w["symbol"])
+        w["target_side"] = side_of(w["target"])
+        w["actual_side"] = side_of(w["actual"])
+    weights.sort(key=lambda w: order_index.get(w["symbol"], len(order_index) + 1))
+
+    long_count = sum(1 for r in market_rows if r["position_side"] == "long")
+    short_count = sum(1 for r in market_rows if r["position_side"] == "short")
+    if gross is None and current and equity:
+        gross = round(sum(abs(v) for v in current.values()), 4)
+    if net is None and current and equity:
+        net = round(sum(current.values()), 4)
 
     # ---- agents / supervisor ---------------------------------------------- #
     hb = st["heartbeats"] or as_dict(cli.get("agents"))
@@ -513,7 +771,7 @@ def build(desk: Path, project: Path, use_cli: bool, fills_limit: int, events_lim
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": now,
         "paper_trading": True,
         "desk": {
@@ -523,6 +781,9 @@ def build(desk: Path, project: Path, use_cli: bool, fills_limit: int, events_lim
             "model": cfg["model"] or "grok-4.7",
             "provider": cfg["provider"],
             "universe": universe,
+            "market_count": len(universe),
+            "allow_short": cfg.get("allow_short"),
+            "groups": groups,
             "running": running,
             "killed": killed,
             "starting_capital": starting,
@@ -538,10 +799,15 @@ def build(desk: Path, project: Path, use_cli: bool, fills_limit: int, events_lim
             "drawdown": drawdown,
             "open_positions": len(positions),
             "gross_exposure": gross,
+            "net_exposure": net,
+            "long_positions": long_count,
+            "short_positions": short_count,
             "positions_value": round(pos_value, 2),
+            "net_positions_value": round(net_value, 2),
             "positions": positions,
             "equity_history": history,
         },
+        "markets": market_rows,
         "scout": {"at": iso_time(scout.get("at")), "markets": markets, "changes": changes},
         "portfolio": {
             "at": iso_time(portfolio.get("at")),
