@@ -1,7 +1,9 @@
 # Grok Bot Trader — Paper Trading Desk Dashboard
 
-A static, read-only monitoring dashboard for the 24/7 `grok-bot-trader` crypto
-**paper-trading** desk (BTC-USD, ETH-USD, SOL-USD, $100,000 paper capital, model `grok-4.7`).
+A static, read-only monitoring dashboard for the 24/7 `grok-bot-trader` multi-asset
+**paper-trading** desk ($100,000 paper capital). The market list is read from the desk's
+`desk.yaml`, so it follows the desk: currently 15 markets across equity index futures,
+Treasuries, metals, energy, grains, FX and crypto, with long and short positions enabled.
 
 Pure HTML/CSS/JS — no build step. `app.js` fetches `./data/status.json` with a
 relative path, so it works at a project Pages URL such as
@@ -36,10 +38,32 @@ Inputs (paper-trading state only):
   `risk.json`, `execution.json`, `heartbeats.json`, `supervisor.json`, `chief.json`
 - `journal.csv` (fills) and `logs/events.jsonl` (events)
 - `gbt status --json` (desk running flag; ignored if it describes a different desk)
-- `desk.yaml` — only the model name, universe and risk/portfolio limits are read
+- `desk.yaml` — only the model name, universe (plus optional per-symbol names or asset
+  classes), the `allow_short` flag and risk/portfolio limits are read
 
 Missing, empty or invalid files are handled gracefully: the snapshot is still written
 and the gap is listed under `sources.missing_or_empty`.
+
+## Snapshot contents (schema 2)
+
+Besides the original sections, `data/status.json` includes:
+
+- `desk.market_count`, `desk.allow_short`, and `desk.groups` (asset-class groups in the
+  order Indexes, Rates, Metals, Energy, Grains, FX, Crypto, Other).
+- `markets`: one row per configured market with `name`, `group`, the scout fields
+  (price, regime/trend, RSI, 1M return, volatility, ...), `position_side` +
+  `position_weight` and `target_side` + `target_weight`. Sides are `long`, `short` or
+  `flat`, derived from the sign; weights are signed fractions of equity.
+- `account.gross_exposure`, `account.net_exposure`, `account.long_positions`,
+  `account.short_positions`.
+- `direction` on research candidates, validated/rejected strategies and portfolio
+  strategies: `long-only`, `short-only` or `both`, from which of `entry_long`/`exit_long`
+  and `entry_short`/`exit_short` exist in the strategy spec.
+- `action` on fills: `buy`, `sell`, `short` or `cover`. The journal's own `side` is kept;
+  when it only says buy/sell, the action is inferred from the running position per symbol.
+
+Friendly names and groups come from `desk.yaml` when it defines them, otherwise from a
+built-in map in the exporter. Unknown symbols show their raw ticker under "Other".
 
 ## Safety
 
@@ -51,7 +75,7 @@ and the gap is listed under `sources.missing_or_empty`.
 
 ## Keeping GitHub Pages up to date (idea, not set up yet)
 
-A scheduled routine (e.g. every 15 minutes) on the machine running the desk:
+A scheduled routine on the machine running the desk (the exporter command is unchanged):
 
 ```bash
 cd <dashboard repo clone>

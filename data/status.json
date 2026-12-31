@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-12-31T21:00:07Z",
+  "schema_version": 2,
+  "generated_at": "2026-12-31T21:52:05Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -9,9 +9,82 @@
     "model": "grok-4.6",
     "provider": "xai",
     "universe": [
+      "ES=F",
+      "NQ=F",
+      "ZN=F",
+      "ZB=F",
+      "GC=F",
+      "SI=F",
+      "HG=F",
+      "CL=F",
+      "NG=F",
+      "ZC=F",
+      "ZS=F",
+      "6E=F",
+      "6J=F",
       "BTC-USD",
-      "ETH-USD",
-      "SOL-USD"
+      "ETH-USD"
+    ],
+    "market_count": 15,
+    "allow_short": true,
+    "groups": [
+      {
+        "name": "Indexes",
+        "count": 2,
+        "symbols": [
+          "ES=F",
+          "NQ=F"
+        ]
+      },
+      {
+        "name": "Rates",
+        "count": 2,
+        "symbols": [
+          "ZN=F",
+          "ZB=F"
+        ]
+      },
+      {
+        "name": "Metals",
+        "count": 3,
+        "symbols": [
+          "GC=F",
+          "SI=F",
+          "HG=F"
+        ]
+      },
+      {
+        "name": "Energy",
+        "count": 2,
+        "symbols": [
+          "CL=F",
+          "NG=F"
+        ]
+      },
+      {
+        "name": "Grains",
+        "count": 2,
+        "symbols": [
+          "ZC=F",
+          "ZS=F"
+        ]
+      },
+      {
+        "name": "FX",
+        "count": 2,
+        "symbols": [
+          "6E=F",
+          "6J=F"
+        ]
+      },
+      {
+        "name": "Crypto",
+        "count": 2,
+        "symbols": [
+          "BTC-USD",
+          "ETH-USD"
+        ]
+      }
     ],
     "running": true,
     "killed": false,
@@ -28,21 +101,13 @@
     "drawdown": 0.0,
     "open_positions": 0,
     "gross_exposure": 0.0,
+    "net_exposure": 0.0,
+    "long_positions": 0,
+    "short_positions": 0,
     "positions_value": 0.0,
+    "net_positions_value": 0.0,
     "positions": [],
     "equity_history": [
-      {
-        "at": "2026-12-25T18:31:19Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T18:46:24Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-25T19:06:36Z",
-        "equity": 100000.0
-      },
       {
         "at": "2026-12-25T19:22:05Z",
         "equity": 100000.0
@@ -1490,83 +1555,796 @@
       {
         "at": "2026-12-31T21:00:05Z",
         "equity": 100000.0
+      },
+      {
+        "at": "2026-12-31T21:15:06Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-31T21:30:06Z",
+        "equity": 100000.0
+      },
+      {
+        "at": "2026-12-31T21:40:58Z",
+        "equity": 100000.0
       }
     ]
   },
+  "markets": [
+    {
+      "symbol": "ES=F",
+      "name": "S&P 500",
+      "group": "Indexes",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 7313.75,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "high",
+      "ann_vol": 0.2223,
+      "vol_percentile": 0.86,
+      "hurst": 0.428,
+      "character": "mean-reverting (fade extremes)",
+      "mispricing_z": 0.96,
+      "rsi_14": 49.1,
+      "ret_1w": -0.0172,
+      "ret_1m": -0.0137,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "NQ=F",
+      "name": "Nasdaq 100",
+      "group": "Indexes",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 27500.75,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "high",
+      "ann_vol": 0.2878,
+      "vol_percentile": 0.84,
+      "hurst": 0.466,
+      "character": "mean-reverting (fade extremes)",
+      "mispricing_z": 0.96,
+      "rsi_14": 50.4,
+      "ret_1w": -0.0228,
+      "ret_1m": -0.0023,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "ZN=F",
+      "name": "10Y Treasury",
+      "group": "Rates",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 104.7812,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "normal",
+      "ann_vol": 0.0479,
+      "vol_percentile": 0.54,
+      "hurst": 0.445,
+      "character": "mean-reverting (fade extremes)",
+      "mispricing_z": -1.6,
+      "rsi_14": 30.4,
+      "ret_1w": -0.0105,
+      "ret_1m": -0.0099,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "ZB=F",
+      "name": "30Y Treasury",
+      "group": "Rates",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 103.375,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "normal",
+      "ann_vol": 0.09,
+      "vol_percentile": 0.48,
+      "hurst": 0.396,
+      "character": "mean-reverting (fade extremes)",
+      "mispricing_z": -1.9,
+      "rsi_14": 25.4,
+      "ret_1w": -0.0225,
+      "ret_1m": -0.0268,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "GC=F",
+      "name": "Gold",
+      "group": "Metals",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 3584.8,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "high",
+      "ann_vol": 0.2199,
+      "vol_percentile": 0.87,
+      "hurst": 0.504,
+      "character": "near random walk (edges are thin)",
+      "mispricing_z": 0.45,
+      "rsi_14": 41.0,
+      "ret_1w": -0.0093,
+      "ret_1m": -0.0118,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "SI=F",
+      "name": "Silver",
+      "group": "Metals",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 42.475,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "high",
+      "ann_vol": 0.444,
+      "vol_percentile": 0.86,
+      "hurst": 0.508,
+      "character": "mean-reverting (fade extremes)",
+      "mispricing_z": 1.18,
+      "rsi_14": 46.2,
+      "ret_1w": 0.0245,
+      "ret_1m": -0.0075,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "HG=F",
+      "name": "Copper",
+      "group": "Metals",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 6.0215,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "high",
+      "ann_vol": 0.4498,
+      "vol_percentile": 0.98,
+      "hurst": 0.424,
+      "character": "mean-reverting (fade extremes)",
+      "mispricing_z": 3.28,
+      "rsi_14": 67.0,
+      "ret_1w": 0.1128,
+      "ret_1m": 0.094,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "CL=F",
+      "name": "Crude Oil",
+      "group": "Energy",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 80.63,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "normal",
+      "ann_vol": 0.4351,
+      "vol_percentile": 0.75,
+      "hurst": 0.463,
+      "character": "near random walk (edges are thin)",
+      "mispricing_z": 0.84,
+      "rsi_14": 47.1,
+      "ret_1w": -0.0081,
+      "ret_1m": -0.0669,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "NG=F",
+      "name": "Natural Gas",
+      "group": "Energy",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 2.698,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "range/transition",
+      "vol_regime": "high",
+      "ann_vol": 0.7921,
+      "vol_percentile": 0.8,
+      "hurst": 0.361,
+      "character": "mean-reverting (fade extremes)",
+      "mispricing_z": -2.83,
+      "rsi_14": 30.6,
+      "ret_1w": -0.2385,
+      "ret_1m": -0.2258,
+      "regime": "range/transition",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "ZC=F",
+      "name": "Corn",
+      "group": "Grains",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 441.75,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "normal",
+      "ann_vol": 0.2376,
+      "vol_percentile": 0.65,
+      "hurst": 0.526,
+      "character": "near random walk (edges are thin)",
+      "mispricing_z": 0.4,
+      "rsi_14": 48.9,
+      "ret_1w": -0.0117,
+      "ret_1m": -0.0095,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "ZS=F",
+      "name": "Soybeans",
+      "group": "Grains",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 1268.75,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "uptrend",
+      "vol_regime": "normal",
+      "ann_vol": 0.1652,
+      "vol_percentile": 0.43,
+      "hurst": 0.462,
+      "character": "near random walk (edges are thin)",
+      "mispricing_z": 0.25,
+      "rsi_14": 53.0,
+      "ret_1w": -0.0125,
+      "ret_1m": -0.0018,
+      "regime": "uptrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "6E=F",
+      "name": "Euro",
+      "group": "FX",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 1.0571,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "normal",
+      "ann_vol": 0.0691,
+      "vol_percentile": 0.54,
+      "hurst": 0.524,
+      "character": "near random walk (edges are thin)",
+      "mispricing_z": -1.03,
+      "rsi_14": 27.7,
+      "ret_1w": -0.0105,
+      "ret_1m": -0.0272,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "6J=F",
+      "name": "Japanese Yen",
+      "group": "FX",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 0.0062,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "low",
+      "ann_vol": 0.0385,
+      "vol_percentile": 0.01,
+      "hurst": 0.491,
+      "character": "near random walk (edges are thin)",
+      "mispricing_z": -0.07,
+      "rsi_14": 38.4,
+      "ret_1w": -0.0031,
+      "ret_1m": -0.0084,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "BTC-USD",
+      "name": "Bitcoin",
+      "group": "Crypto",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 49200.0,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "normal",
+      "ann_vol": 0.536,
+      "vol_percentile": 0.52,
+      "hurst": 0.554,
+      "character": "trending (momentum-friendly)",
+      "mispricing_z": 1.5,
+      "rsi_14": 48.1,
+      "ret_1w": -0.002,
+      "ret_1m": 0.0496,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    },
+    {
+      "symbol": "ETH-USD",
+      "name": "Ether",
+      "group": "Crypto",
+      "in_universe": true,
+      "has_scout": true,
+      "price": 1585.95,
+      "last_bar": "2026-12-31T00:00:00Z",
+      "trend": "downtrend",
+      "vol_regime": "normal",
+      "ann_vol": 0.5668,
+      "vol_percentile": 0.3,
+      "hurst": 0.58,
+      "character": "trending (momentum-friendly)",
+      "mispricing_z": 1.5,
+      "rsi_14": 52.9,
+      "ret_1w": 0.005,
+      "ret_1m": 0.0952,
+      "regime": "downtrend",
+      "position_weight": 0.0,
+      "position_side": "flat",
+      "position_qty": 0.0,
+      "target_weight": 0.0,
+      "target_side": "flat"
+    }
+  ],
   "scout": {
-    "at": "2026-12-31T20:14:46Z",
+    "at": "2026-12-31T21:41:01Z",
     "markets": [
       {
-        "symbol": "BTC-USD",
-        "price": 49195.6797,
+        "symbol": "ES=F",
+        "price": 7313.75,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "high",
+        "ann_vol": 0.2223,
+        "vol_percentile": 0.86,
+        "hurst": 0.428,
+        "character": "mean-reverting (fade extremes)",
+        "mispricing_z": 0.96,
+        "rsi_14": 49.1,
+        "ret_1w": -0.0172,
+        "ret_1m": -0.0137
+      },
+      {
+        "symbol": "NQ=F",
+        "price": 27500.75,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "high",
+        "ann_vol": 0.2878,
+        "vol_percentile": 0.84,
+        "hurst": 0.466,
+        "character": "mean-reverting (fade extremes)",
+        "mispricing_z": 0.96,
+        "rsi_14": 50.4,
+        "ret_1w": -0.0228,
+        "ret_1m": -0.0023
+      },
+      {
+        "symbol": "ZN=F",
+        "price": 104.7812,
         "last_bar": "2026-12-31T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.5361,
+        "ann_vol": 0.0479,
+        "vol_percentile": 0.54,
+        "hurst": 0.445,
+        "character": "mean-reverting (fade extremes)",
+        "mispricing_z": -1.6,
+        "rsi_14": 30.4,
+        "ret_1w": -0.0105,
+        "ret_1m": -0.0099
+      },
+      {
+        "symbol": "ZB=F",
+        "price": 103.375,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "normal",
+        "ann_vol": 0.09,
+        "vol_percentile": 0.48,
+        "hurst": 0.396,
+        "character": "mean-reverting (fade extremes)",
+        "mispricing_z": -1.9,
+        "rsi_14": 25.4,
+        "ret_1w": -0.0225,
+        "ret_1m": -0.0268
+      },
+      {
+        "symbol": "GC=F",
+        "price": 3584.8,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "high",
+        "ann_vol": 0.2199,
+        "vol_percentile": 0.87,
+        "hurst": 0.504,
+        "character": "near random walk (edges are thin)",
+        "mispricing_z": 0.45,
+        "rsi_14": 41.0,
+        "ret_1w": -0.0093,
+        "ret_1m": -0.0118
+      },
+      {
+        "symbol": "SI=F",
+        "price": 42.475,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "high",
+        "ann_vol": 0.444,
+        "vol_percentile": 0.86,
+        "hurst": 0.508,
+        "character": "mean-reverting (fade extremes)",
+        "mispricing_z": 1.18,
+        "rsi_14": 46.2,
+        "ret_1w": 0.0245,
+        "ret_1m": -0.0075
+      },
+      {
+        "symbol": "HG=F",
+        "price": 6.0215,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "high",
+        "ann_vol": 0.4498,
+        "vol_percentile": 0.98,
+        "hurst": 0.424,
+        "character": "mean-reverting (fade extremes)",
+        "mispricing_z": 3.28,
+        "rsi_14": 67.0,
+        "ret_1w": 0.1128,
+        "ret_1m": 0.094
+      },
+      {
+        "symbol": "CL=F",
+        "price": 80.63,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "normal",
+        "ann_vol": 0.4351,
+        "vol_percentile": 0.75,
+        "hurst": 0.463,
+        "character": "near random walk (edges are thin)",
+        "mispricing_z": 0.84,
+        "rsi_14": 47.1,
+        "ret_1w": -0.0081,
+        "ret_1m": -0.0669
+      },
+      {
+        "symbol": "NG=F",
+        "price": 2.698,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "range/transition",
+        "vol_regime": "high",
+        "ann_vol": 0.7921,
+        "vol_percentile": 0.8,
+        "hurst": 0.361,
+        "character": "mean-reverting (fade extremes)",
+        "mispricing_z": -2.83,
+        "rsi_14": 30.6,
+        "ret_1w": -0.2385,
+        "ret_1m": -0.2258
+      },
+      {
+        "symbol": "ZC=F",
+        "price": 441.75,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "normal",
+        "ann_vol": 0.2376,
+        "vol_percentile": 0.65,
+        "hurst": 0.526,
+        "character": "near random walk (edges are thin)",
+        "mispricing_z": 0.4,
+        "rsi_14": 48.9,
+        "ret_1w": -0.0117,
+        "ret_1m": -0.0095
+      },
+      {
+        "symbol": "ZS=F",
+        "price": 1268.75,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "uptrend",
+        "vol_regime": "normal",
+        "ann_vol": 0.1652,
+        "vol_percentile": 0.43,
+        "hurst": 0.462,
+        "character": "near random walk (edges are thin)",
+        "mispricing_z": 0.25,
+        "rsi_14": 53.0,
+        "ret_1w": -0.0125,
+        "ret_1m": -0.0018
+      },
+      {
+        "symbol": "6E=F",
+        "price": 1.0571,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "normal",
+        "ann_vol": 0.0691,
+        "vol_percentile": 0.54,
+        "hurst": 0.524,
+        "character": "near random walk (edges are thin)",
+        "mispricing_z": -1.03,
+        "rsi_14": 27.7,
+        "ret_1w": -0.0105,
+        "ret_1m": -0.0272
+      },
+      {
+        "symbol": "6J=F",
+        "price": 0.0062,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "low",
+        "ann_vol": 0.0385,
+        "vol_percentile": 0.01,
+        "hurst": 0.491,
+        "character": "near random walk (edges are thin)",
+        "mispricing_z": -0.07,
+        "rsi_14": 38.4,
+        "ret_1w": -0.0031,
+        "ret_1m": -0.0084
+      },
+      {
+        "symbol": "BTC-USD",
+        "price": 49200.0,
+        "last_bar": "2026-12-31T00:00:00Z",
+        "trend": "downtrend",
+        "vol_regime": "normal",
+        "ann_vol": 0.536,
         "vol_percentile": 0.52,
         "hurst": 0.554,
         "character": "trending (momentum-friendly)",
         "mispricing_z": 1.5,
         "rsi_14": 48.1,
-        "ret_1w": -0.0021,
-        "ret_1m": 0.0495
+        "ret_1w": -0.002,
+        "ret_1m": 0.0496
       },
       {
         "symbol": "ETH-USD",
-        "price": 1586.38,
+        "price": 1585.95,
         "last_bar": "2026-12-31T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.5667,
+        "ann_vol": 0.5668,
         "vol_percentile": 0.3,
         "hurst": 0.58,
         "character": "trending (momentum-friendly)",
         "mispricing_z": 1.5,
         "rsi_14": 52.9,
-        "ret_1w": 0.0053,
-        "ret_1m": 0.0955
-      },
-      {
-        "symbol": "SOL-USD",
-        "price": 59.3,
-        "last_bar": "2026-12-31T00:00:00Z",
-        "trend": "downtrend",
-        "vol_regime": "low",
-        "ann_vol": 0.4584,
-        "vol_percentile": 0.05,
-        "hurst": 0.519,
-        "character": "mean-reverting (fade extremes)",
-        "mispricing_z": 1.03,
-        "rsi_14": 44.5,
-        "ret_1w": -0.0105,
-        "ret_1m": 0.0245
+        "ret_1w": 0.005,
+        "ret_1m": 0.0952
       }
     ],
     "changes": []
   },
   "portfolio": {
-    "at": "2026-12-31T21:00:05Z",
+    "at": "2026-12-31T21:40:58Z",
     "weights": [
+      {
+        "symbol": "ES=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "S&P 500",
+        "group": "Indexes",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "NQ=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "Nasdaq 100",
+        "group": "Indexes",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "ZN=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "10Y Treasury",
+        "group": "Rates",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "ZB=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "30Y Treasury",
+        "group": "Rates",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "GC=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "Gold",
+        "group": "Metals",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "SI=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "Silver",
+        "group": "Metals",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "HG=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "Copper",
+        "group": "Metals",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "CL=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "Crude Oil",
+        "group": "Energy",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "NG=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "Natural Gas",
+        "group": "Energy",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "ZC=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "Corn",
+        "group": "Grains",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "ZS=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "Soybeans",
+        "group": "Grains",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "6E=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "Euro",
+        "group": "FX",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
+      {
+        "symbol": "6J=F",
+        "target": 0.0,
+        "requested": null,
+        "approved": null,
+        "actual": 0.0,
+        "name": "Japanese Yen",
+        "group": "FX",
+        "target_side": "flat",
+        "actual_side": "flat"
+      },
       {
         "symbol": "BTC-USD",
         "target": 0.0,
         "requested": 0.0,
         "approved": 0.0,
-        "actual": 0.0
+        "actual": 0.0,
+        "name": "Bitcoin",
+        "group": "Crypto",
+        "target_side": "flat",
+        "actual_side": "flat"
       },
       {
         "symbol": "ETH-USD",
         "target": 0.0,
         "requested": 0.0,
         "approved": 0.0,
-        "actual": 0.0
-      },
-      {
-        "symbol": "SOL-USD",
-        "target": 0.0,
-        "requested": 0.0,
-        "approved": 0.0,
-        "actual": 0.0
+        "actual": 0.0,
+        "name": "Ether",
+        "group": "Crypto",
+        "target_side": "flat",
+        "actual_side": "flat"
       }
     ],
     "strategies": [
@@ -1575,35 +2353,34 @@
         "symbol": "BTC-USD",
         "name": "close20_vol_sma200",
         "weight": 0.3,
-        "signal": 0.0
+        "signal": 0.0,
+        "direction": "long-only",
+        "signal_side": "flat"
       },
       {
         "id": "4181ad20fe3f",
         "symbol": "ETH-USD",
         "name": "bb_adx_coil_break",
-        "weight": 0.175,
-        "signal": 0.0
-      },
-      {
-        "id": "6b110a88c305",
-        "symbol": "SOL-USD",
-        "name": "atr100_streak_cross15",
-        "weight": 0.3,
-        "signal": 0.0
+        "weight": 0.2497,
+        "signal": 0.0,
+        "direction": "both",
+        "signal_side": "flat"
       },
       {
         "id": "5dfdd87e691d",
         "symbol": "BTC-USD",
         "name": "sma20_50_cross_sma200",
         "weight": 0.3,
-        "signal": 0.0
+        "signal": 0.0,
+        "direction": "long-only",
+        "signal_side": "flat"
       }
     ],
     "merged_count": 1,
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2026-12-31T21:00:05Z",
+    "at": "2026-12-31T21:40:58Z",
     "gate": "clear",
     "killed": false,
     "throttle": 1.0,
@@ -1614,7 +2391,7 @@
       "max_gross": 1.0,
       "daily_loss_halt": 0.02,
       "max_drawdown": 0.15,
-      "max_data_age_hours": 72.0,
+      "max_data_age_hours": 120.0,
       "vol_target": 0.12,
       "max_strategy_weight": 0.3,
       "max_symbol_weight": 0.35,
@@ -1628,7 +2405,7 @@
     "winners": 8,
     "seconds": 3540.66,
     "candidates_count": 5,
-    "candidates_in_universe": 5,
+    "candidates_in_universe": 4,
     "candidates": [
       {
         "id": "a45d15f8f195",
@@ -1644,7 +2421,8 @@
         "weight": null,
         "signal": null,
         "failed_checks": [],
-        "reason": null
+        "reason": null,
+        "direction": "long-only"
       },
       {
         "id": "5dfdd87e691d",
@@ -1660,7 +2438,8 @@
         "weight": null,
         "signal": null,
         "failed_checks": [],
-        "reason": null
+        "reason": null,
+        "direction": "long-only"
       },
       {
         "id": "736c934bf1dd",
@@ -1676,7 +2455,8 @@
         "weight": null,
         "signal": null,
         "failed_checks": [],
-        "reason": null
+        "reason": null,
+        "direction": "long-only"
       },
       {
         "id": "4181ad20fe3f",
@@ -1692,7 +2472,8 @@
         "weight": null,
         "signal": null,
         "failed_checks": [],
-        "reason": null
+        "reason": null,
+        "direction": "both"
       },
       {
         "id": "6b110a88c305",
@@ -1708,15 +2489,16 @@
         "weight": null,
         "signal": null,
         "failed_checks": [],
-        "reason": null
+        "reason": null,
+        "direction": "both"
       }
     ]
   },
   "validation": {
-    "at": "2026-12-31T20:14:05Z",
+    "at": "2026-12-31T21:41:04Z",
     "research_run": 14,
-    "approved_count": 5,
-    "rejected_count": 0,
+    "approved_count": 4,
+    "rejected_count": 1,
     "approved": [
       {
         "id": "a45d15f8f195",
@@ -1732,7 +2514,8 @@
         "weight": null,
         "signal": null,
         "failed_checks": [],
-        "reason": null
+        "reason": null,
+        "direction": "long-only"
       },
       {
         "id": "5dfdd87e691d",
@@ -1748,7 +2531,8 @@
         "weight": null,
         "signal": null,
         "failed_checks": [],
-        "reason": null
+        "reason": null,
+        "direction": "long-only"
       },
       {
         "id": "736c934bf1dd",
@@ -1764,7 +2548,8 @@
         "weight": null,
         "signal": null,
         "failed_checks": [],
-        "reason": null
+        "reason": null,
+        "direction": "long-only"
       },
       {
         "id": "4181ad20fe3f",
@@ -1780,35 +2565,38 @@
         "weight": null,
         "signal": null,
         "failed_checks": [],
-        "reason": null
-      },
+        "reason": null,
+        "direction": "both"
+      }
+    ],
+    "rejected": [
       {
         "id": "6b110a88c305",
         "symbol": "SOL-USD",
         "name": "atr100_streak_cross15",
-        "agent": "volatility_breakout",
+        "agent": null,
         "thesis": null,
         "sharpe_is": null,
-        "sharpe_oos": 0.781,
+        "sharpe_oos": null,
         "dsr": null,
-        "trades": 68,
-        "score": 0.416,
+        "trades": null,
+        "score": null,
         "weight": null,
         "signal": null,
         "failed_checks": [],
-        "reason": null
+        "reason": null,
+        "direction": "both"
       }
-    ],
-    "rejected": []
+    ]
   },
   "agents": [
     {
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2026-12-31T20:14:46Z",
-      "summary": "3 markets read, 0 in uptrend, 0 regime changes",
-      "seconds": 0.36
+      "at": "2026-12-31T21:41:01Z",
+      "summary": "15 markets read, 1 in uptrend, 0 regime changes",
+      "seconds": 0.27
     },
     {
       "id": "research",
@@ -1822,75 +2610,75 @@
       "id": "validate",
       "label": "Validator",
       "status": "ok",
-      "at": "2026-12-31T20:14:05Z",
-      "summary": "5 approved, 0 rejected of 5 candidates",
-      "seconds": 0.74
+      "at": "2026-12-31T21:41:04Z",
+      "summary": "4 approved, 1 rejected of 5 candidates",
+      "seconds": 0.19
     },
     {
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2026-12-31T21:00:05Z",
-      "summary": "4 independent bets (1 merged), 0 active, gross target 0%",
-      "seconds": 0.08
+      "at": "2026-12-31T21:40:58Z",
+      "summary": "3 independent bets (1 merged), 0 active, gross target 0%",
+      "seconds": 0.49
     },
     {
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2026-12-31T21:00:05Z",
+      "at": "2026-12-31T21:40:58Z",
       "summary": "equity $100,000, drawdown 0.0%, throttle 1.00, 0 flags",
-      "seconds": 0.06
+      "seconds": 0.1
     },
     {
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2026-12-31T21:00:05Z",
+      "at": "2026-12-31T21:40:58Z",
       "summary": "0 fills, equity $100,000, 0 open positions",
-      "seconds": 0.03
+      "seconds": 0.02
     },
     {
       "id": "chief",
       "label": "Chief of Staff",
       "status": "ok",
-      "at": "2026-12-31T18:30:37Z",
+      "at": "2026-12-31T21:40:57Z",
       "summary": "brief written, 0 items need a decision",
-      "seconds": 0.0
+      "seconds": 0.01
     }
   ],
   "supervisor": {
-    "at": "2026-12-31T21:00:05Z",
+    "at": "2026-12-31T21:52:03Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2026-12-31T20:14:05Z",
+        "last_run": "2026-12-31T21:40:57Z",
         "running": false
       },
       {
         "name": "night_shift",
-        "last_run": "2026-12-31T02:08:51Z",
+        "last_run": null,
         "running": false
       },
       {
         "name": "validate",
-        "last_run": "2026-12-31T20:14:05Z",
+        "last_run": "2026-12-31T21:40:57Z",
         "running": false
       },
       {
         "name": "trade",
-        "last_run": "2026-12-31T21:00:05Z",
-        "running": true
+        "last_run": "2026-12-31T21:40:57Z",
+        "running": false
       },
       {
         "name": "chief",
-        "last_run": "2026-12-31T13:11:48Z",
+        "last_run": "2026-12-31T21:40:57Z",
         "running": false
       }
     ]
   },
   "chief": {
-    "at": "2026-12-31T18:30:37Z",
+    "at": "2026-12-31T21:40:57Z",
     "decisions": []
   },
   "fills": {
@@ -1898,8 +2686,20 @@
     "recent": []
   },
   "events": {
-    "total": 23,
+    "total": 25,
     "recent": [
+      {
+        "at": "2026-12-31T21:40:57Z",
+        "agent": "supervisor",
+        "kind": "start",
+        "message": "desk started with 5 schedules"
+      },
+      {
+        "at": "2026-12-31T21:40:55Z",
+        "agent": "supervisor",
+        "kind": "stop",
+        "message": "desk stopped"
+      },
       {
         "at": "2026-12-31T08:21:28Z",
         "agent": "research",
