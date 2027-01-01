@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01T21:07:03Z",
+  "generated_at": "2027-01-01T23:58:34Z",
   "paper_trading": true,
   "desk": {
     "name": "Grok Bot Trader",
@@ -119,38 +119,6 @@
       }
     ],
     "equity_history": [
-      {
-        "at": "2026-12-26T05:18:23Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-26T05:36:09Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-26T05:51:22Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-26T06:06:53Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-26T06:23:23Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-26T06:39:24Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-26T06:58:33Z",
-        "equity": 100000.0
-      },
-      {
-        "at": "2026-12-26T07:14:00Z",
-        "equity": 100000.0
-      },
       {
         "at": "2026-12-26T07:29:02Z",
         "equity": 100000.0
@@ -1578,6 +1546,38 @@
       {
         "at": "2027-01-01T21:07:00Z",
         "equity": 99970.01
+      },
+      {
+        "at": "2027-01-01T21:30:28Z",
+        "equity": 99970.01
+      },
+      {
+        "at": "2027-01-01T22:02:23Z",
+        "equity": 99970.01
+      },
+      {
+        "at": "2027-01-01T22:17:23Z",
+        "equity": 99970.01
+      },
+      {
+        "at": "2027-01-01T22:32:24Z",
+        "equity": 99970.01
+      },
+      {
+        "at": "2027-01-01T22:47:24Z",
+        "equity": 99970.01
+      },
+      {
+        "at": "2027-01-01T23:02:25Z",
+        "equity": 99970.01
+      },
+      {
+        "at": "2027-01-01T23:17:28Z",
+        "equity": 99970.01
+      },
+      {
+        "at": "2027-01-01T23:58:31Z",
+        "equity": 99970.01
       }
     ]
   },
@@ -1913,18 +1913,18 @@
       "group": "Crypto",
       "in_universe": true,
       "has_scout": true,
-      "price": 48992.6992,
+      "price": 47246.5312,
       "last_bar": "2027-01-01T00:00:00Z",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.5335,
-      "vol_percentile": 0.52,
+      "ann_vol": 0.5648,
+      "vol_percentile": 0.56,
       "hurst": 0.554,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.41,
-      "rsi_14": 47.4,
-      "ret_1w": -0.005,
-      "ret_1m": 0.0439,
+      "mispricing_z": 1.15,
+      "rsi_14": 42.8,
+      "ret_1w": -0.0404,
+      "ret_1m": 0.0067,
       "regime": "downtrend",
       "position_weight": 0.0,
       "position_side": "flat",
@@ -1938,18 +1938,18 @@
       "group": "Crypto",
       "in_universe": true,
       "has_scout": true,
-      "price": 1608.9301,
+      "price": 1550.49,
       "last_bar": "2027-01-01T00:00:00Z",
       "trend": "downtrend",
       "vol_regime": "normal",
-      "ann_vol": 0.5651,
-      "vol_percentile": 0.3,
+      "ann_vol": 0.5843,
+      "vol_percentile": 0.32,
       "hurst": 0.58,
       "character": "trending (momentum-friendly)",
-      "mispricing_z": 1.53,
-      "rsi_14": 55.3,
-      "ret_1w": 0.0199,
-      "ret_1m": 0.1107,
+      "mispricing_z": 1.23,
+      "rsi_14": 48.9,
+      "ret_1w": -0.0172,
+      "ret_1m": 0.0703,
       "regime": "downtrend",
       "position_weight": 0.0,
       "position_side": "flat",
@@ -1959,7 +1959,7 @@
     }
   ],
   "scout": {
-    "at": "2027-01-01T20:17:44Z",
+    "at": "2027-01-01T23:16:05Z",
     "markets": [
       {
         "symbol": "ES=F",
@@ -2158,39 +2158,39 @@
       },
       {
         "symbol": "BTC-USD",
-        "price": 48992.6992,
+        "price": 47246.5312,
         "last_bar": "2027-01-01T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.5335,
-        "vol_percentile": 0.52,
+        "ann_vol": 0.5648,
+        "vol_percentile": 0.56,
         "hurst": 0.554,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.41,
-        "rsi_14": 47.4,
-        "ret_1w": -0.005,
-        "ret_1m": 0.0439
+        "mispricing_z": 1.15,
+        "rsi_14": 42.8,
+        "ret_1w": -0.0404,
+        "ret_1m": 0.0067
       },
       {
         "symbol": "ETH-USD",
-        "price": 1608.9301,
+        "price": 1550.49,
         "last_bar": "2027-01-01T00:00:00Z",
         "trend": "downtrend",
         "vol_regime": "normal",
-        "ann_vol": 0.5651,
-        "vol_percentile": 0.3,
+        "ann_vol": 0.5843,
+        "vol_percentile": 0.32,
         "hurst": 0.58,
         "character": "trending (momentum-friendly)",
-        "mispricing_z": 1.53,
-        "rsi_14": 55.3,
-        "ret_1w": 0.0199,
-        "ret_1m": 0.1107
+        "mispricing_z": 1.23,
+        "rsi_14": 48.9,
+        "ret_1w": -0.0172,
+        "ret_1m": 0.0703
       }
     ],
     "changes": []
   },
   "portfolio": {
-    "at": "2027-01-01T21:07:00Z",
+    "at": "2027-01-01T23:58:31Z",
     "weights": [
       {
         "symbol": "ES=F",
@@ -2400,7 +2400,7 @@
     "vol_target": 0.12
   },
   "risk": {
-    "at": "2027-01-01T21:07:00Z",
+    "at": "2027-01-01T23:58:31Z",
     "gate": "throttled",
     "killed": false,
     "throttle": 0.998,
@@ -2515,7 +2515,7 @@
     ]
   },
   "validation": {
-    "at": "2027-01-01T16:19:57Z",
+    "at": "2027-01-01T22:19:58Z",
     "research_run": 15,
     "approved_count": 4,
     "rejected_count": 1,
@@ -2616,9 +2616,9 @@
       "id": "scout",
       "label": "Market Scout",
       "status": "ok",
-      "at": "2027-01-01T20:17:44Z",
+      "at": "2027-01-01T23:16:05Z",
       "summary": "15 markets read, 1 in uptrend, 0 regime changes",
-      "seconds": 0.51
+      "seconds": 3.75
     },
     {
       "id": "research",
@@ -2632,15 +2632,15 @@
       "id": "validate",
       "label": "Validator",
       "status": "ok",
-      "at": "2027-01-01T16:19:57Z",
+      "at": "2027-01-01T22:19:58Z",
       "summary": "4 approved, 1 rejected of 5 candidates",
-      "seconds": 0.09
+      "seconds": 0.03
     },
     {
       "id": "portfolio",
       "label": "Portfolio Manager",
       "status": "ok",
-      "at": "2027-01-01T21:07:00Z",
+      "at": "2027-01-01T23:58:31Z",
       "summary": "4 independent bets (0 merged), 1 active, gross target 30%",
       "seconds": 0.06
     },
@@ -2648,15 +2648,15 @@
       "id": "risk",
       "label": "Risk Officer",
       "status": "ok",
-      "at": "2027-01-01T21:07:00Z",
+      "at": "2027-01-01T23:58:31Z",
       "summary": "equity $99,970, drawdown 0.0%, throttle 1.00, 0 flags",
-      "seconds": 0.02
+      "seconds": 0.03
     },
     {
       "id": "execute",
       "label": "Execution Trader",
       "status": "ok",
-      "at": "2027-01-01T21:07:00Z",
+      "at": "2027-01-01T23:58:31Z",
       "summary": "0 fills, equity $99,970, 1 open positions",
       "seconds": 0.01
     },
@@ -2664,17 +2664,17 @@
       "id": "chief",
       "label": "Chief of Staff",
       "status": "ok",
-      "at": "2027-01-01T13:10:50Z",
+      "at": "2027-01-01T21:41:24Z",
       "summary": "brief written, 0 items need a decision",
-      "seconds": 0.02
+      "seconds": 0.0
     }
   ],
   "supervisor": {
-    "at": "2027-01-01T21:07:00Z",
+    "at": "2027-01-01T23:58:30Z",
     "jobs": [
       {
         "name": "scout",
-        "last_run": "2027-01-01T20:15:53Z",
+        "last_run": "2027-01-01T23:16:03Z",
         "running": false
       },
       {
@@ -2684,23 +2684,23 @@
       },
       {
         "name": "validate",
-        "last_run": "2027-01-01T16:19:57Z",
+        "last_run": "2027-01-01T22:19:58Z",
         "running": false
       },
       {
         "name": "trade",
-        "last_run": "2027-01-01T21:07:00Z",
+        "last_run": "2027-01-01T23:58:30Z",
         "running": true
       },
       {
         "name": "chief",
-        "last_run": "2027-01-01T13:10:50Z",
+        "last_run": "2027-01-01T21:30:27Z",
         "running": false
       }
     ]
   },
   "chief": {
-    "at": "2027-01-01T13:10:50Z",
+    "at": "2027-01-01T21:41:24Z",
     "decisions": []
   },
   "fills": {
@@ -2722,8 +2722,14 @@
     ]
   },
   "events": {
-    "total": 31,
+    "total": 32,
     "recent": [
+      {
+        "at": "2027-01-01T22:19:58Z",
+        "agent": "validate",
+        "kind": "rejected",
+        "message": "NQ=F long_sma200_vol_squeeze: sharpe_oos 0.47 (needs >= 0.5)"
+      },
       {
         "at": "2027-01-01T16:37:22Z",
         "agent": "scout",
